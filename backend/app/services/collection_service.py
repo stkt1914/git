@@ -98,6 +98,7 @@ class CollectionService:
         )
         feed_details: list[dict[str, object]] = []
         latest_published_at: datetime | None = None
+        pending_articles: dict[str, NewsItem] = {}
 
         with self.session_factory() as session:
             source_model = session.get(NewsSource, source_id)
@@ -116,9 +117,14 @@ class CollectionService:
                     published_at = as_utc(article["published_at"])
                     if latest_published_at is None or published_at > latest_published_at:
                         latest_published_at = published_at
-                    existing = session.get(NewsItem, article["id"])
+                    article_id = str(article["id"])
+                    existing = session.get(NewsItem, article_id)
                     if existing is None:
-                        session.add(NewsItem(**article))
+                        existing = pending_articles.get(article_id)
+                    if existing is None:
+                        existing = NewsItem(**article)
+                        session.add(existing)
+                        pending_articles[article_id] = existing
                         result.items_inserted += 1
                     else:
                         for key, value in article.items():

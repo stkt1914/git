@@ -44,7 +44,7 @@ def test_sources_endpoint_lists_catalog(client) -> None:
 
     assert response.status_code == 200
     payload = response.json()
-    assert payload["total"] == 15
+    assert payload["total"] == 23
     assert any(source["id"] == "bbc_world" for source in payload["items"])
 
 
@@ -72,6 +72,24 @@ def test_collect_insert_dedup_and_news_api(client, test_app, monkeypatch) -> Non
     with test_app.state.session_factory() as session:
         assert session.scalar(select(func.count()).select_from(NewsItem)) == 1
         assert session.scalar(select(func.count()).select_from(CollectionLog)) >= 2
+
+
+def test_collect_deduplicates_same_article_across_multiple_feeds(
+    client, test_app, monkeypatch
+) -> None:
+    install_fake_feed(monkeypatch)
+
+    response = client.post("/api/v1/sources/chinanews/collect")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["status"] == "success"
+    assert payload["items_seen"] == 4
+    assert payload["items_inserted"] == 1
+    assert payload["items_updated"] == 3
+
+    with test_app.state.session_factory() as session:
+        assert session.scalar(select(func.count()).select_from(NewsItem)) == 1
 
 
 def test_pause_resume_and_collection_logs(client, monkeypatch) -> None:

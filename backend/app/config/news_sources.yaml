@@ -29,6 +29,170 @@ sources:
     image_usage_status: not_used
     notes: 具体 feed 由新华网英文官方 RSS 目录核实；当前多个 feed 内容陈旧或字段不完整，默认暂停自动采集。
 
+  - id: chinanews
+    name: 中国新闻网
+    publisher: 中国新闻网
+    source_type: rss
+    homepage_url: https://www.chinanews.com.cn/rss/
+    language: zh
+    country_or_region: China
+    default_category: politics
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.chinanews.com.cn/rss/scroll-news.xml
+        format: rss
+        category: society
+      - url: https://www.chinanews.com.cn/rss/china.xml
+        format: rss
+        category: politics
+      - url: https://www.chinanews.com.cn/rss/world.xml
+        format: rss
+        category: international
+      - url: https://www.chinanews.com.cn/rss/finance.xml
+        format: rss
+        category: economy
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 从中国新闻网官方 RSS 目录核实；四个 feed 均实测 HTTP 200、RSS 2.0 可解析，仅保存标题、摘要、发布时间和原文链接。
+
+  - id: channelnewsasia
+    name: 新加坡亚洲新闻台（CNA）
+    publisher: Mediacorp
+    source_type: rss
+    homepage_url: https://www.channelnewsasia.com/
+    language: en
+    country_or_region: Singapore
+    default_category: politics
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
+        format: rss
+        category: politics
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 HTTP 200、RSS 2.0 可解析；该地址是 CNA 的 XML 输出接口，不是普通网页。
+
+  - id: scmp
+    name: 南华早报
+    publisher: South China Morning Post
+    source_type: rss
+    homepage_url: https://www.scmp.com/
+    language: en
+    country_or_region: China (Hong Kong SAR)
+    default_category: politics
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.scmp.com/rss/91/feed
+        format: rss
+        category: international
+      - url: https://www.scmp.com/rss/4/feed
+        format: rss
+        category: politics
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 World 与 China 两个 RSS feed 均为 HTTP 200、RSS 2.0 可解析。
+
+  - id: japantimes
+    name: 日本时报
+    publisher: The Japan Times
+    source_type: rss
+    homepage_url: https://www.japantimes.co.jp/
+    language: en
+    country_or_region: Japan
+    default_category: politics
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.japantimes.co.jp/feed/
+        format: rss
+        category: politics
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 HTTP 200、RSS 2.0 可解析。
+
+  - id: koreaherald
+    name: 韩国先驱报
+    publisher: The Korea Herald
+    source_type: rss
+    homepage_url: https://www.koreaherald.com/
+    language: en
+    country_or_region: South Korea
+    default_category: politics
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.koreaherald.com/rss/newsAll
+        format: rss
+        category: politics
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 HTTP 200、RSS 2.0 可解析。
+
+  - id: straitstimes
+    name: 海峡时报
+    publisher: The Straits Times
+    source_type: rss
+    homepage_url: https://www.straitstimes.com/
+    language: en
+    country_or_region: Singapore
+    default_category: politics
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.straitstimes.com/news/asia/rss.xml
+        format: rss
+        category: international
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 HTTP 200、RSS 2.0 可解析；当前使用亚洲新闻频道。
+
+  - id: thehindu
+    name: 印度教徒报
+    publisher: The Hindu
+    source_type: rss
+    homepage_url: https://www.thehindu.com/news/international/
+    language: en
+    country_or_region: India
+    default_category: international
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://www.thehindu.com/news/international/feeder/default.rss
+        format: rss
+        category: international
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 HTTP 200、RSS 2.0 可解析。
+
+  - id: indianexpress
+    name: 印度快报
+    publisher: The Indian Express
+    source_type: rss
+    homepage_url: https://indianexpress.com/section/world/
+    language: en
+    country_or_region: India
+    default_category: international
+    collection_method: rss
+    enabled: true
+    feeds:
+      - url: https://indianexpress.com/section/world/feed/
+        format: rss
+        category: international
+    terms_status: rss_metadata_only_pending_review
+    copyright_status: publisher_owned_metadata_only
+    image_usage_status: not_used
+    notes: 2026-12-12 实测 HTTP 200、RSS 2.0 可解析；当前使用 World 频道。
+
   - id: gov_cn_english
     name: 中国政府网英文新闻
     publisher: The State Council of the PRC
