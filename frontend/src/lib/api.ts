@@ -4,6 +4,7 @@ import { formatEventTime } from "@/lib/format";
 import type { FeedState, NewsCategory, NewsEvent } from "@/types/news";
 
 const REQUEST_TIMEOUT_MS = 3500;
+const STATIC_PREVIEW = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true";
 
 const API_CATEGORY_MAP: Record<string, NewsCategory> = {
   international: "国际",
@@ -100,9 +101,49 @@ export async function requestNewsFeed(): Promise<FeedState> {
       message: "新闻列表来自后端 API",
     };
   } catch {
+    if (STATIC_PREVIEW) {
+      return requestSnapshotFeed();
+    }
     return createDemoFeedState("fallback");
   } finally {
     window.clearTimeout(timeout);
+  }
+}
+
+async function requestSnapshotFeed(): Promise<FeedState> {
+  try {
+    const response = await fetch("/data/news.json", {
+      headers: {
+        Accept: "application/json",
+      },
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Snapshot returned ${response.status}`);
+    }
+
+    const payload: unknown = await response.json();
+    if (!isApiListPayload(payload)) {
+      throw new Error("Snapshot response shape is invalid");
+    }
+
+    const items = payload.items
+      .map(toNewsEvent)
+      .filter((event): event is NewsEvent => event !== null);
+
+    if (items.length === 0) {
+      throw new Error("Snapshot returned no items");
+    }
+
+    return {
+      items,
+      mode: "snapshot",
+      syncState: "snapshot",
+      message: "预览快照来自本地采集数据库，后端接口尚未连接",
+    };
+  } catch {
+    return createDemoFeedState("fallback");
   }
 }
 

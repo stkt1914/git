@@ -7,10 +7,11 @@ import { ChevronRight, Search, X } from "lucide-react";
 import { getCategoryVisual } from "@/data/category-config";
 import { useDialogDismiss } from "@/hooks/use-dialog-dismiss";
 import { formatEventTime } from "@/lib/format";
-import type { NewsEvent } from "@/types/news";
+import type { FeedMode, NewsEvent } from "@/types/news";
 
 interface SearchSheetProps {
   events: NewsEvent[];
+  mode: FeedMode;
   onClose: () => void;
   onSelectEvent: (eventId: string) => void;
 }
@@ -19,6 +20,7 @@ const SUGGESTED_KEYWORDS = ["能源", "芯片", "供应链", "海上"];
 
 export function SearchSheet({
   events,
+  mode,
   onClose,
   onSelectEvent,
 }: SearchSheetProps) {
@@ -58,7 +60,7 @@ export function SearchSheet({
 
   return (
     <div
-      aria-label="搜索演示新闻"
+      aria-label="搜索新闻事件"
       aria-modal="true"
       className="animate-overlay-in fixed inset-0 z-50 bg-[#020a08]/62 p-3 pt-[max(4.5rem,calc(env(safe-area-inset-top)+1rem))] backdrop-blur-md sm:p-6 sm:pt-20"
       data-testid="search-sheet"
@@ -110,7 +112,7 @@ export function SearchSheet({
             </button>
           ))}
           <span className="ml-auto shrink-0 text-[10px] text-white/24 tabular-nums">
-            {filteredEvents.length} 个演示事件
+            {filteredEvents.length} 个事件
           </span>
         </div>
 
@@ -145,7 +147,11 @@ export function SearchSheet({
                           {event.category}
                         </span>
                         <span className="rounded-full border border-amber-200/14 bg-amber-200/7 px-1.5 py-0.5 text-amber-100/60">
-                          {event.isDemo ? "演示" : "API"}
+                          {event.isDemo
+                            ? "演示"
+                            : mode === "snapshot"
+                              ? "快照"
+                              : "API"}
                         </span>
                         <span className="text-white/24">
                           {formatEventTime(event.publishedAt)}

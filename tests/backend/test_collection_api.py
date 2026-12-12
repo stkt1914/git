@@ -12,7 +12,7 @@ SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
       <title>Verified test headline</title>
       <link>https://www.bbc.com/news/world-test-one</link>
       <description>RSS metadata summary.</description>
-      <pubDate>Sat, 08 Nov 2026 08:00:00 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>

@@ -21,8 +21,8 @@ test("mobile first screen shows a dense demonstration feed", async ({
   await expect(cards).toHaveCount(6);
   await expect(cards.first()).toContainText("演示");
   await expect(app.getByTestId("data-mode-label")).toContainText("演示样本日");
-  await expect(app.locator("header button")).toHaveCount(2);
-  await expect(app.getByTestId("open-search")).toHaveCount(0);
+  await expect(app.locator("header button")).toHaveCount(3);
+  await expect(app.getByTestId("open-search")).toHaveCount(1);
 
   const cardMetrics = await cards.evaluateAll((nodes) =>
     nodes.map((node) => {
@@ -68,6 +68,22 @@ test("mobile first screen shows a dense demonstration feed", async ({
     path: "test-results/mobile-home.png",
     fullPage: false,
   });
+});
+
+test("search opens from the top bar and opens a matching event", async ({
+  page,
+}) => {
+  const app = await openMobilePreview(page);
+  await app.getByTestId("open-search").tap();
+
+  await expect(app.getByTestId("search-sheet")).toBeVisible();
+  const searchInput = app.getByPlaceholder("搜索事件、来源或主题");
+  await searchInput.fill("芯片");
+  await expect(app.getByTestId("search-result")).toHaveCount(1);
+
+  await app.getByTestId("search-result").tap();
+  await expect(app.getByTestId("search-sheet")).toHaveCount(0);
+  await expect(app.getByTestId("event-detail")).toContainText("芯片");
 });
 
 test("recommended categories expand and filter the feed", async ({ page }) => {

@@ -11,7 +11,8 @@
 - 事件聚合、时间线与多媒体报道对照
 - 高级来源关系、转载网络和内容指纹分析
 
-当前代码包含可用的移动端新闻展示、信源管理、采集 API 和 SQLite 数据表。
+当前代码包含可用的移动端新闻展示、信源管理、采集 API、SQLite 数据表和
+Poteto 单容器预览入口。
 
 ## 2. 总体架构
 
@@ -149,7 +150,7 @@ flowchart LR
 - 保存新闻源、原始报道、处理后报道、向量元数据、事件、事件成员关系、分类和追溯信息。
 - 通过迁移工具管理表结构演进。
 
-当前已建立 `news_sources`、`news`、`collection_logs` 和 `source_validations` 四张表。SQLite 文件放在 `data/`，不得提交到版本库。
+当前已建立 `news_sources`、`news`、`collection_logs` 和 `source_validations` 四张表。SQLite 文件放在 `data/`，不得提交到版本库。预览容器从只读种子库复制到 `/tmp/zhilan.db`，因此预览重启会重置数据；生产环境必须使用独立持久卷。
 
 ### 3.9 测试层
 
@@ -197,7 +198,26 @@ flowchart LR
 - 对新闻正文只做本地模型推理，避免未经授权的数据外传。
 - 日志不得输出完整密钥、认证头和受限正文。
 
-## 7. 推荐演进顺序
+## 7. 预览部署架构
+
+`Dockerfile` 在平台 CI 中构建 Next.js standalone 产物，并安装 FastAPI 后端。
+`deploy/start.sh` 同时启动 Uvicorn 和 Next.js，由 Next.js 同源代理
+`/api/backend` 转发到容器内的 `/api/v1`。这样手机浏览器只需要访问一个 HTTPS
+地址，不依赖手机端直连后端端口。
+
+当前手机验收地址
+<https://preview-15e6b9146a9d1f7c63a19e61.poteto.best> 使用静态导出方案：
+构建时从 `data/zhilan.db` 生成 `frontend/public/data/news.json`，前端在
+`NEXT_PUBLIC_STATIC_PREVIEW=true` 且 API 不可用时读取该快照。快照包含 24 条
+真实采集新闻，但它是只读数据，不会自动更新，界面必须持续标注“预览快照 ·
+非实时”。静态预览不包含运行中的 FastAPI 写入能力。
+
+Poteto 预览当前没有持久卷授权，启动脚本使用 `/tmp/zhilan.db` 作为临时数据库；
+根文件系统保持只读，种子数据库从 `/app/seed/zhilan.db` 复制。预览重启、重新
+部署或容器替换后，临时采集数据会丢失。正式部署需要单独申请持久卷、数据库备份、
+访问控制，并在部署网络中重新执行信源验证。
+
+## 8. 推荐演进顺序
 
 1. 在正式部署网络复验来源并完成版权/条款审核。
 2. 为符合条件的普通网页来源编写受控适配器。

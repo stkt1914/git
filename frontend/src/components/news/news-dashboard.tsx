@@ -12,6 +12,7 @@ import type { FeedState, FeedTab, NewsCategoryFilter } from "@/types/news";
 import { CategoryPanel } from "./category-panel";
 import { EventDetailSheet } from "./event-detail-sheet";
 import { NewsFeed } from "./news-feed";
+import { SearchSheet } from "./search-sheet";
 import { TopBar } from "./top-bar";
 
 export function NewsDashboard() {
@@ -20,6 +21,7 @@ export function NewsDashboard() {
   const [selectedCategory, setSelectedCategory] =
     useState<NewsCategoryFilter>("全部");
   const [categoryOpen, setCategoryOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const { followedIds, toggleFollow } = useFollowedEvents();
 
@@ -56,6 +58,17 @@ export function NewsDashboard() {
     : "今日";
 
   const closeDetail = useCallback(() => setSelectedEventId(null), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+
+  function openSearch() {
+    setCategoryOpen(false);
+    setSearchOpen(true);
+  }
+
+  function handleSearchSelect(eventId: string) {
+    setSearchOpen(false);
+    setSelectedEventId(eventId);
+  }
 
   function handleTabChange(tab: FeedTab) {
     if (tab === "recommended") {
@@ -87,6 +100,7 @@ export function NewsDashboard() {
             activeTab={activeTab}
             categoryOpen={categoryOpen}
             onTabChange={handleTabChange}
+            onSearchOpen={openSearch}
           />
           <CategoryPanel
             open={activeTab === "recommended" && categoryOpen}
@@ -103,7 +117,11 @@ export function NewsDashboard() {
               <div>
                 <p className="text-[9px] font-medium tracking-[0.18em] text-white/30 uppercase">
                   {kicker} ·{" "}
-                  {feed.mode === "demo" ? "演示数据 · 非实时" : "API 数据"}
+                  {feed.mode === "demo"
+                    ? "演示数据 · 非实时"
+                    : feed.mode === "snapshot"
+                      ? "预览快照 · 非实时"
+                      : "API 数据"}
                 </p>
                 <h1
                   id="feed-heading"
@@ -117,8 +135,12 @@ export function NewsDashboard() {
                 data-testid="data-mode-label"
               >
                 <p className="text-[10px] text-white/40">
-                  {feed.mode === "demo" ? "演示样本日" : "最新更新"} ·{" "}
-                  {dateLabel}
+                  {feed.mode === "demo"
+                    ? "演示样本日"
+                    : feed.mode === "snapshot"
+                      ? "采集快照"
+                      : "最新更新"}{" "}
+                  · {dateLabel}
                 </p>
                 <p className="mt-1 flex items-center justify-end gap-1.5 text-[10px] text-white/28">
                   <Radio aria-hidden="true" className="size-3" />
@@ -138,6 +160,15 @@ export function NewsDashboard() {
           </section>
         </div>
       </main>
+
+      {searchOpen && (
+        <SearchSheet
+          events={feed.items}
+          mode={feed.mode}
+          onClose={closeSearch}
+          onSelectEvent={handleSearchSelect}
+        />
+      )}
 
       {selectedEvent && (
         <EventDetailSheet

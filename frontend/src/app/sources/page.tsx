@@ -5,7 +5,7 @@ export default function SourcePreviewPage() {
         <iframe
           className="device-frame__screen"
           data-testid="source-admin-preview"
-          src="/app/sources"
+          src="/app/sources/"
           title="智览时政信源管理"
         />
       </div>

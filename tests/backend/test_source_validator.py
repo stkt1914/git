@@ -12,7 +12,7 @@ RSS_FEED = """<?xml version="1.0" encoding="UTF-8"?>
       <title>Example headline</title>
       <link>https://example.com/news/one</link>
       <description>Example summary</description>
-      <pubDate>Sat, 08 Nov 2026 08:00:00 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
@@ -24,7 +24,7 @@ ATOM_FEED = """<?xml version="1.0" encoding="utf-8"?>
   <entry>
     <title>Atom headline</title>
     <link href="https://example.com/atom/one"/>
-    <updated>2026-11-08T09:00:00Z</updated>
+    <updated>2026-12-08T09:00:00Z</updated>
     <summary>Atom summary</summary>
     <id>atom-one</id>
   </entry>
@@ -123,7 +123,7 @@ async def test_http_200_with_malformed_xml_is_not_valid(monkeypatch) -> None:
 
 async def test_stale_feed_is_not_valid(monkeypatch) -> None:
     stale_feed = RSS_FEED.replace(
-        "Sat, 08 Nov 2026 08:00:00 GMT",
+        "Tue, 08 Dec 2026 08:00:00 GMT",
         "Wed, 01 Jan 2020 08:00:00 GMT",
     )
 

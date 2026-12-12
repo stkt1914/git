@@ -11,8 +11,8 @@ export const NEWS_CATEGORIES = [
 export type NewsCategoryFilter = (typeof NEWS_CATEGORIES)[number];
 export type NewsCategory = Exclude<NewsCategoryFilter, "全部">;
 export type FeedTab = "recommended" | "following";
-export type FeedMode = "demo" | "live";
-export type FeedSyncState = "checking" | "connected" | "fallback";
+export type FeedMode = "demo" | "live" | "snapshot";
+export type FeedSyncState = "checking" | "connected" | "fallback" | "snapshot";
 
 export interface NewsSource {
   id: string;

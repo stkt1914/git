@@ -2,7 +2,7 @@
 
 ## 1. 验证环境
 
-- 验证时间：2026-11-08 00:20 CST（2026-11-07 16:20 UTC）
+- 最近复验：2026-12-12 13:22 CST（2026-12-12 05:22 UTC）
 - 网络环境：当前开发主机，DNS、HTTP 与 QUIC 均由本机实际发起
 - 中国大陆部署说明：当前主机存在系统级网络接口，不能等同于干净的国内直连网络；正式部署后必须在目标机房重新执行验证
 - 用户代理：`Zhilan-Shizheng/0.1 (+local-development)`
@@ -23,9 +23,9 @@
 | 采集成功来源               |                    9 |
 | 采集失败来源               |                    0 |
 | 因质量或条款审核暂停的来源 |                    6 |
-| 已入库新闻                 |                  242 |
+| 已入库新闻                 |                  863 |
 | 已入库媒体数               |                    9 |
-| 数据库最新新闻时间         | 2026-11-07T16:09:11Z |
+| 数据库最新新闻时间         | 2026-12-12T05:00:25Z |
 
 第一批候选中没有原生 Atom feed。采集器通过 `feedparser` 同时支持 RSS、Atom 和 RDF；Atom 解析路径已由自动化测试覆盖。
 
@@ -38,16 +38,16 @@
 | 新华网英文 RSS                | RSS  | `https://www.xinhuanet.com/english/rss/`，官方目录下 4 个 feed |  200 | RSS；2 个字段有效、2 个缺原文链接 | 2018-01-24T00:00:00Z | `stale`：内容过期，默认关闭               |
 | 中国政府网英文新闻            | 网页 | `https://english.www.gov.cn/news`                              |  200 | HTML；未发现 RSS                  | 未可靠提取           | `available_webpage`：待条款与页面结构审核 |
 | 中国外交部英文网站            | 网页 | `https://www.fmprc.gov.cn/mfa_eng/`                            |  200 | HTML；未发现 RSS                  | 未可靠提取           | `available_webpage`：待条款与页面结构审核 |
-| 国家统计局中文最新发布        | RSS  | `https://www.stats.gov.cn/sj/zxfb/rss.xml`                     |  200 | RSS，XML 有效，500 条             | 2026-11-04T09:30:00Z | `valid`                                   |
-| 国家统计局英文最新发布        | RSS  | `https://www.stats.gov.cn/english/PressRelease/rss.xml`        |  200 | RSS；XML 标签不匹配，500 条       | 2026-11-04T09:30:00Z | `invalid`：不满足 XML 解析要求，默认关闭  |
-| BBC World                     | RSS  | `https://feeds.bbci.co.uk/news/world/rss.xml`                  |  200 | RSS，23 条                        | 2026-11-07T15:56:28Z | `valid`                                   |
-| The Guardian World            | RSS  | `https://www.theguardian.com/world/rss`                        |  200 | RSS，45 条                        | 2026-11-07T16:06:48Z | `valid`                                   |
-| Al Jazeera                    | RSS  | `https://www.aljazeera.com/xml/rss/all.xml`                    |  200 | RSS，25 条                        | 2026-11-07T16:09:11Z | `valid`                                   |
-| Deutsche Welle                | RSS  | `https://rss.dw.com/xml/rss-en-all`                            |  200 | RSS，120 条                       | 2026-11-07T15:38:00Z | `valid`                                   |
-| France 24                     | RSS  | `https://www.france24.com/en/rss`                              |  200 | RSS，24 条                        | 2026-11-07T15:26:49Z | `valid`                                   |
-| NPR                           | RSS  | `https://feeds.npr.org/1001/rss.xml`                           |  200 | RSS，10 条                        | 2026-11-07T14:50:00Z | `valid`                                   |
-| 联合国新闻（日内瓦 RSS 目录） | RSS  | `https://news.un.org/feed/subscribe/en/news/all/rss.xml`       |  200 | RSS，30 条                        | 2026-11-06T12:00:00Z | `valid`                                   |
-| WTO Latest News               | RSS  | `https://www.wto.org/library/rss/latest_news_e.xml`            |  200 | RSS，10 条                        | 2026-11-06T00:00:00Z | `valid`                                   |
+| 国家统计局中文最新发布        | RSS  | `https://www.stats.gov.cn/sj/zxfb/rss.xml`                     |  200 | RSS，XML 有效，500 条             | 2026-12-11T09:30:01Z | `valid`                                   |
+| 国家统计局英文最新发布        | RSS  | `https://www.stats.gov.cn/english/PressRelease/rss.xml`        |  200 | RSS；XML 标签不匹配，500 条       | 2026-12-10T09:30:01Z | `invalid`：不满足 XML 解析要求，默认关闭  |
+| BBC World                     | RSS  | `https://feeds.bbci.co.uk/news/world/rss.xml`                  |  200 | RSS，23 条                        | 2026-12-12T03:54:14Z | `valid`                                   |
+| The Guardian World            | RSS  | `https://www.theguardian.com/world/rss`                        |  200 | RSS，45 条                        | 2026-12-12T05:00:25Z | `valid`                                   |
+| Al Jazeera                    | RSS  | `https://www.aljazeera.com/xml/rss/all.xml`                    |  200 | RSS，25 条                        | 2026-12-12T04:48:51Z | `valid`                                   |
+| Deutsche Welle                | RSS  | `https://rss.dw.com/xml/rss-en-all`                            |  200 | RSS，120 条                       | 2026-12-12T03:45:00Z | `valid`                                   |
+| France 24                     | RSS  | `https://www.france24.com/en/rss`                              |  200 | RSS，24 条                        | 2026-12-11T21:50:24Z | `valid`                                   |
+| NPR                           | RSS  | `https://feeds.npr.org/1001/rss.xml`                           |  200 | RSS，10 条                        | 2026-12-11T22:58:23Z | `valid`                                   |
+| 联合国新闻（日内瓦 RSS 目录） | RSS  | `https://news.un.org/feed/subscribe/en/news/all/rss.xml`       |  200 | RSS，30 条                        | 2026-12-11T12:00:00Z | `valid`                                   |
+| WTO Latest News               | RSS  | `https://www.wto.org/library/rss/latest_news_e.xml`            |  200 | RSS，10 条                        | 2026-12-11T00:00:00Z | `valid`                                   |
 | World Bank News               | 网页 | `https://www.worldbank.org/en/news`                            |  200 | HTML；跳转至 `/ext/en/news`       | 未可靠提取           | `available_webpage`：待条款与页面结构审核 |
 | IMF News                      | 网页 | `https://www.imf.org/en/News`                                  |  403 | HTML；访问受限                    | 未获取               | `restricted`：当前离线拒绝访问            |
 
@@ -72,18 +72,18 @@
 
 | 来源                   | 入库数量 |
 | ---------------------- | -------: |
-| Al Jazeera             |       25 |
-| BBC World              |       23 |
-| Deutsche Welle         |       40 |
-| France 24              |       24 |
-| The Guardian World     |       40 |
-| NPR                    |       10 |
-| 国家统计局中文最新发布 |       40 |
-| 联合国新闻             |       30 |
-| WTO Latest News        |       10 |
-| **合计**               |  **242** |
+| Al Jazeera             |      130 |
+| BBC World              |       90 |
+| Deutsche Welle         |      109 |
+| France 24              |      158 |
+| The Guardian World     |      131 |
+| NPR                    |       62 |
+| 国家统计局中文最新发布 |       59 |
+| 联合国新闻             |       94 |
+| WTO Latest News        |       30 |
+| **合计**               |  **863** |
 
-至少两个不同媒体已通过真实网络采集验证，例如 BBC World 的 23 条和 The Guardian World 的 40 条。新闻正文与图片均未入库，验证记录中 `content` 和 `image_url` 为空。
+至少两个不同媒体已通过真实网络采集验证，例如 BBC World 的 90 条和 The Guardian World 的 131 条。新闻正文与图片均未入库，验证记录中 `content` 和 `image_url` 为空。
 
 ## 6. 版权与采集策略
 
@@ -123,3 +123,13 @@ $env:PYTHONPATH = "backend"
 - 国家统计局英文 RSS 当前 XML 格式错误。
 - IMF 当前返回 403。
 - 中国政府网、外交部、世界银行和 IMF 尚无已审核的自动采集适配器。
+
+## 9. 预览部署边界
+
+- 当前手机验收地址为
+  <https://preview-15e6b9146a9d1f7c63a19e61.poteto.best>。
+- 该地址是从 `data/zhilan.db` 导出的 24 条真实新闻只读快照，不是实时采集
+  服务；界面明确标记“预览快照 · 非实时”，重新发布前不会更新。
+- Poteto 预览使用临时 SQLite 文件 `/tmp/zhilan.db`，容器重启会恢复种子数据。
+- 预览地址用于手机端界面和交互验收，不代表正式生产数据库已经完成持久化。
+- 正式部署前需要重新在目标网络验证来源，并申请持久卷、访问控制和备份策略。

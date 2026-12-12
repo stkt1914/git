@@ -21,10 +21,11 @@
 - 关注状态、事件关联详情和来源追溯
 - 新闻来源、发布时间、报道数量和语言展示
 - API 优先的数据适配层：请求 `/api/v1/news`，失败时才回退到本地演示数据
-- 15 个首批来源的统一配置与验证结果
+- 15 个首批来源的统一配置与验证结果，其中 9 个 RSS 来源已启用
 - RSS/Atom 采集、HTTP 重试、失败隔离、暂停恢复和采集日志
 - SQLite `news_sources`、`news`、`collection_logs`、`source_validations` 表
 - 手机尺寸信源管理页，可查看状态并手动采集/暂停
+- Poteto 平台预览部署入口，支持手机浏览器直接访问
 - FastAPI OpenAPI 文档入口
 - 统一的环境变量、忽略规则、测试与数据目录约定
 - Playwright 移动端交互测试与截图输出
@@ -38,9 +39,13 @@
 - 候选来源：15
 - 当前启用 RSS 来源：9
 - 普通网页来源：4，默认关闭自动解析
-- 已入库真实新闻：242 条
+- 已入库真实新闻：863 条
 - 已入库媒体：9
-- 最新入库新闻时间：2026-11-07T16:09:11Z
+- 数据库最新新闻时间：2026-12-12T05:00:25Z
+
+当前启用的来源为 Al Jazeera、BBC World、Deutsche Welle、France 24 English、
+The Guardian World、NPR News、国家统计局中文最新发布、联合国新闻（日内瓦 RSS
+目录）和 WTO Latest News。普通网页来源、过期来源和受限来源不会进入自动采集。
 
 所有启用来源当前只保存标题、摘要、发布时间和原文链接。来源正文与图片字段保持为空，待逐源授权核查。
 
@@ -55,9 +60,11 @@
 | 信源管理   | `/sources` 桌面手机预览，`/app/sources` 手机页面 |
 | 顶部导航   | 仅保留居中“推荐 / 关注”切换                      |
 | 分类下拉   | 点击“推荐”展开全部内置类型并筛选新闻             |
+| 搜索入口   | 顶部右侧搜索按钮打开事件、来源和主题检索         |
 | 关注视图   | 展示已关注事件，支持在卡片内取消关注             |
 | 事件详情层 | 支持手机上下滑动，展示关联链、来源追溯和关联事件 |
 | 演示标记   | 标题区和每张新闻卡片明确标注演示数据             |
+| 信源管理   | 查看来源类型、最近检测/采集时间和手动操作状态    |
 
 演示数据位于 `frontend/src/data/demo-events.ts`。新闻源名称、时间和事件关系均为虚构设计样本。
 
@@ -153,6 +160,42 @@ pnpm preview
 二维码；验收完成后应停止命令行进程。临时隧道地址仅用于开发验收，不等同于
 正式长期部署。
 
+## Poteto 预览部署
+
+当前可用于手机验收的 HTTPS 地址为：
+
+<https://preview-15e6b9146a9d1f7c63a19e61.poteto.best>
+
+该地址是由 `data/zhilan.db` 中 24 条真实采集新闻导出的**只读预览快照**，
+不是实时新闻服务。页面会明确显示“预览快照 · 非实时”；快照不会因后端采集
+自动更新，重新发布静态预览后才会刷新。推荐、关注、分类、搜索、详情滚动和
+原文跳转均可在此地址验收。
+
+仓库同时保留 `Dockerfile` 和 `deploy/start.sh` 的单容器部署方案，用于后续
+连接 FastAPI、SQLite 和实时采集接口。当前 Poteto 账号的 Docker 预览存储配额
+不足，因此本次没有把该容器方案作为交付地址。容器方案也没有持久卷授权，启动
+时会把只读种子数据库复制到 `/tmp/zhilan.db`；预览重启会重置数据，不能作为
+正式生产数据库。正式部署需要单独申请持久卷并重新执行来源验证。
+
+先执行本地和远端预检，确认返回 `ok: true` 后再发布：
+
+```powershell
+$poteto = "$env:LOCALAPPDATA\Programs\Poteto\bin\poteto.cmd"
+& $poteto plan "D:\work--contest" --preview --json
+& $poteto plan "D:\work--contest" --remote --project "899ec613bbba69f84ace9d5e" --preview --json
+& $poteto deploy "D:\work--contest" --remote-build --project "899ec613bbba69f84ace9d5e" --preview --url-only
+```
+
+部署完成后，Poteto 返回的 HTTPS 地址即为手机验收地址。凭据只通过
+`POTETO_TOKEN_FILE` 或 Poteto 登录态提供，不写入仓库。
+
+静态快照验收构建使用以下命令；构建产物 `frontend/.next-static/` 已被
+`.gitignore` 排除，不应提交：
+
+```powershell
+pnpm --dir frontend build:static
+```
+
 ## 检查命令
 
 ```powershell
@@ -208,6 +251,8 @@ Playwright 使用本机 Chrome，测试截图输出到 `frontend/test-results/`�
 │   ├── backend/
 │   └── frontend/             # Playwright 移动端交互测试
 ├── data/                     # 本地运行数据，默认不进入版本库
+├── deploy/                   # 预览容器启动脚本
+├── Dockerfile                # Poteto 平台构建与运行入口
 ├── .env.example
 └── README.md
 ```
@@ -230,4 +275,5 @@ Playwright 使用本机 Chrome，测试截图输出到 `frontend/test-results/`�
 
 ## 版本状态
 
-当前版本为新闻信源接入与采集基础版本。事件聚合、AI 摘要和跨媒体事件识别尚未实现，阶段标签需在验收后另行创建。
+当前版本为新闻信源接入、采集基础与手机预览部署版本。事件聚合、AI 摘要和
+跨媒体事件识别尚未实现，阶段标签需在验收后另行创建。

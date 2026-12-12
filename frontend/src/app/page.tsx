@@ -5,7 +5,7 @@ export default function Home() {
         <iframe
           className="device-frame__screen"
           data-testid="mobile-preview"
-          src="/app"
+          src="/app/"
           title="智览时政手机预览"
         />
       </div>
