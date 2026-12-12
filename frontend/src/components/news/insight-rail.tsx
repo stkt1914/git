@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 
 import { getCategoryVisual } from "@/data/category-config";
+import { useLanguage } from "@/i18n/language-provider";
+import { getCategoryLabel, getFeedMessage } from "@/i18n/messages";
 import { cn } from "@/lib/cn";
 import type { FeedState, NewsCategory } from "@/types/news";
 
@@ -15,6 +17,7 @@ interface InsightRailProps {
 }
 
 export function InsightRail({ feed }: InsightRailProps) {
+  const { language, t } = useLanguage();
   const categoryCounts = feed.items.reduce<
     Partial<Record<NewsCategory, number>>
   >((counts, event) => {
@@ -41,10 +44,10 @@ export function InsightRail({ feed }: InsightRailProps) {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[10px] font-medium tracking-[0.18em] text-white/34 uppercase">
-              Daily matrix
+              {t("dailyMatrix")}
             </p>
             <h2 className="mt-1 text-base font-semibold text-white/88">
-              情报概览
+              {t("intelligenceOverview")}
             </h2>
           </div>
           <span
@@ -55,14 +58,14 @@ export function InsightRail({ feed }: InsightRailProps) {
                 : "border-emerald-200/16 bg-emerald-200/8 text-emerald-100/70",
             )}
           >
-            {feed.mode === "demo" ? "演示" : "API"}
+            {feed.mode === "demo" ? t("demo") : t("api")}
           </span>
         </div>
 
         <div className="mt-5 grid grid-cols-3 divide-x divide-white/8 border-y border-white/8 py-4">
-          <Metric value={feed.items.length} label="事件" />
-          <Metric value={reportCount} label="报道" />
-          <Metric value={multilingualCount} label="跨语言" />
+          <Metric value={feed.items.length} label={t("event")} />
+          <Metric value={reportCount} label={t("reports")} />
+          <Metric value={multilingualCount} label={t("crossLanguage")} />
         </div>
 
         <div className="mt-5 space-y-3">
@@ -72,7 +75,9 @@ export function InsightRail({ feed }: InsightRailProps) {
             return (
               <div key={category}>
                 <div className="mb-1.5 flex items-center justify-between text-[10px]">
-                  <span className="text-white/56">{category}</span>
+                  <span className="text-white/56">
+                    {getCategoryLabel(category, language)}
+                  </span>
                   <span className="text-white/30 tabular-nums">{count}</span>
                 </div>
                 <div className="h-1 overflow-hidden rounded-full bg-white/7">
@@ -94,27 +99,29 @@ export function InsightRail({ feed }: InsightRailProps) {
       <section className="liquid-panel rounded-[24px] p-5">
         <div className="flex items-center gap-2 text-xs font-semibold text-white/72">
           <Network aria-hidden="true" className="size-4 text-emerald-200/70" />
-          事件关联
+          {t("eventRelations")}
         </div>
         <div className="mt-4 space-y-3">
           <RelationRow
             icon={Languages}
-            label="多语言事件"
-            value={`${multilingualCount} 个`}
+            label={t("multilingualEvents")}
+            value={t("itemCount", { count: multilingualCount })}
           />
           <RelationRow
             icon={Radio}
-            label="来源状态"
-            value={feed.syncState === "connected" ? "已同步" : "演示回退"}
+            label={t("sourceStatus")}
+            value={
+              feed.syncState === "connected" ? t("synced") : t("demoFallback")
+            }
           />
           <RelationRow
             icon={FlaskConical}
-            label="数据性质"
-            value={feed.mode === "demo" ? "非实时" : "接口数据"}
+            label={t("dataNature")}
+            value={feed.mode === "demo" ? t("nonRealtime") : t("apiData")}
           />
         </div>
         <p className="mt-4 border-t border-white/8 pt-3 text-[10px] leading-5 text-white/32">
-          {feed.message}
+          {getFeedMessage(feed.mode, feed.syncState, language)}
         </p>
       </section>
     </aside>

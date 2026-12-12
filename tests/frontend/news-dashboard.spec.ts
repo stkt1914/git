@@ -21,8 +21,9 @@ test("mobile first screen shows a dense demonstration feed", async ({
   await expect(cards).toHaveCount(6);
   await expect(cards.first()).toContainText("演示");
   await expect(app.getByTestId("data-mode-label")).toContainText("演示样本日");
-  await expect(app.locator("header button")).toHaveCount(3);
+  await expect(app.locator("header button")).toHaveCount(4);
   await expect(app.getByTestId("open-search")).toHaveCount(1);
+  await expect(app.getByTestId("language-toggle")).toHaveText("EN");
 
   const cardMetrics = await cards.evaluateAll((nodes) =>
     nodes.map((node) => {
@@ -68,6 +69,56 @@ test("mobile first screen shows a dense demonstration feed", async ({
     path: "test-results/mobile-home.png",
     fullPage: false,
   });
+});
+
+test("language toggle switches the complete interface to English", async ({
+  page,
+}) => {
+  const app = await openMobilePreview(page);
+
+  await expect(app.getByTestId("tab-recommended")).toContainText("推荐");
+  await expect(app.getByTestId("feed-heading")).toHaveText("今日热点");
+
+  await app.getByTestId("language-toggle").tap();
+
+  await expect(app.locator("html")).toHaveAttribute("lang", "en");
+  await expect(app.getByTestId("language-toggle")).toHaveText("中文");
+  await expect(app.getByTestId("tab-recommended")).toContainText("For You");
+  await expect(app.getByTestId("tab-following")).toContainText("Following");
+  await expect(app.getByTestId("feed-heading")).toHaveText("Today's Briefing");
+  await expect(app.getByTestId("data-mode-label")).toContainText("Demo sample");
+
+  await app.getByTestId("tab-recommended").tap();
+  await expect(app.getByTestId("category-panel")).toContainText(
+    "All categories",
+  );
+  await expect(app.getByTestId("category-全部")).toContainText("All");
+  await expect(app.getByTestId("category-科技")).toContainText("Tech");
+
+  await app.getByTestId("open-search").tap();
+  await expect(
+    app.getByPlaceholder("Search events, sources, or topics"),
+  ).toBeVisible();
+  await expect(app.getByText("Suggested")).toBeVisible();
+  await app.getByPlaceholder("Search events, sources, or topics").fill("chips");
+  await expect(app.getByTestId("search-result")).toHaveCount(1);
+  await app.getByTestId("search-result").tap();
+  await expect(app.getByTestId("event-detail")).toContainText("Event links");
+  await expect(app.getByTestId("event-detail")).toContainText("Source trail");
+});
+
+test("language preference persists after a reload", async ({ page }) => {
+  const app = await openMobilePreview(page);
+  await app.getByTestId("language-toggle").tap();
+  await expect(app.getByTestId("tab-recommended")).toContainText("For You");
+
+  await page.reload();
+  const reloadedApp = page.frameLocator('[data-testid="mobile-preview"]');
+  await expect(reloadedApp.getByTestId("news-card").first()).toBeVisible();
+  await expect(reloadedApp.locator("html")).toHaveAttribute("lang", "en");
+  await expect(reloadedApp.getByTestId("tab-recommended")).toContainText(
+    "For You",
+  );
 });
 
 test("search opens from the top bar and opens a matching event", async ({
@@ -192,10 +243,55 @@ test("narrow phone keeps every card inside the viewport", async ({ page }) => {
   );
   expect(overflowingCards).toBe(0);
 
+  const tabsBox = await app.getByTestId("feed-tabs").boundingBox();
+  const languageBox = await app.getByTestId("language-toggle").boundingBox();
+  const searchBox = await app.getByTestId("open-search").boundingBox();
+  expect(tabsBox).not.toBeNull();
+  expect(languageBox).not.toBeNull();
+  expect(searchBox).not.toBeNull();
+  if (tabsBox && languageBox && searchBox) {
+    expect(languageBox.x + languageBox.width).toBeLessThanOrEqual(
+      tabsBox.x + 1,
+    );
+    expect(tabsBox.x + tabsBox.width).toBeLessThanOrEqual(searchBox.x + 1);
+  }
+
   await page.screenshot({
     path: "test-results/mobile-narrow-320.png",
     fullPage: false,
   });
+});
+
+test("English header stays tappable at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  const app = await openMobilePreview(page);
+
+  await app.getByTestId("language-toggle").tap();
+  await expect(app.getByTestId("tab-recommended")).toContainText("For You");
+
+  const tabsBox = await app.getByTestId("feed-tabs").boundingBox();
+  const languageBox = await app.getByTestId("language-toggle").boundingBox();
+  const searchBox = await app.getByTestId("open-search").boundingBox();
+  expect(tabsBox).not.toBeNull();
+  expect(languageBox).not.toBeNull();
+  expect(searchBox).not.toBeNull();
+  if (tabsBox && languageBox && searchBox) {
+    expect(languageBox.x + languageBox.width).toBeLessThanOrEqual(
+      tabsBox.x + 1,
+    );
+    expect(tabsBox.x + tabsBox.width).toBeLessThanOrEqual(searchBox.x + 1);
+  }
+
+  const tabMetrics = await app.getByTestId("feed-tabs").evaluate((node) => ({
+    clientWidth: node.clientWidth,
+    scrollWidth: node.scrollWidth,
+  }));
+  expect(tabMetrics.scrollWidth).toBeLessThanOrEqual(
+    tabMetrics.clientWidth + 1,
+  );
+
+  await app.getByTestId("tab-following").tap();
+  await expect(app.getByTestId("feed-heading")).toHaveText("My Following");
 });
 
 test("desktop renders the app inside a phone-sized black canvas", async ({

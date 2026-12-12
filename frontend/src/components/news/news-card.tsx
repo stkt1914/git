@@ -9,8 +9,14 @@ import {
 } from "lucide-react";
 
 import { getCategoryVisual } from "@/data/category-config";
+import { useLanguage } from "@/i18n/language-provider";
+import { getCategoryLabel } from "@/i18n/messages";
 import { cn } from "@/lib/cn";
-import { formatEventTime, formatLanguageList } from "@/lib/format";
+import {
+  formatEventTime,
+  formatLanguageList,
+  formatRelationLabel,
+} from "@/lib/format";
 import type { NewsEvent } from "@/types/news";
 
 import { EventVisual } from "./event-visual";
@@ -31,6 +37,7 @@ export function NewsCard({
   onOpen,
   onToggleFollow,
 }: NewsCardProps) {
+  const { language, t } = useLanguage();
   const visual = getCategoryVisual(event.category);
 
   return (
@@ -54,7 +61,7 @@ export function NewsCard({
       <div className="flex gap-2 p-3.5 pl-4">
         <button
           type="button"
-          aria-label={`查看事件：${event.title}`}
+          aria-label={t("viewEvent", { title: event.title })}
           className="min-w-0 flex-1 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200"
           data-testid="open-event"
           onClick={() => onOpen(event.id)}
@@ -68,15 +75,14 @@ export function NewsCard({
                 color: visual.accent,
               }}
             >
-              {event.category}
+              {getCategoryLabel(event.category, language)}
             </span>
             <span className="rounded-full border border-amber-200/16 bg-amber-200/8 px-2 py-0.5 text-[9px] font-medium text-amber-100/70">
-              {event.isDemo ? "演示" : "API"}
+              {event.isDemo ? t("demo") : t("api")}
             </span>
             <span className="ml-auto flex items-center gap-1 text-[10px] text-white/42">
               <Clock3 aria-hidden="true" className="size-3" />
-              {event.isDemo ? "演示 " : ""}
-              {formatEventTime(event.publishedAt)}
+              {formatEventTime(event.publishedAt, language)}
             </span>
           </div>
 
@@ -94,7 +100,8 @@ export function NewsCard({
             />
             <span className="size-0.5 shrink-0 rounded-full bg-white/24" />
             <span className="text-[10px] leading-4 text-white/38">
-              {formatLanguageList(event.languages)} · {event.reportCount} 条报道
+              {formatLanguageList(event.languages, language)} ·{" "}
+              {t("reportCount", { count: event.reportCount })}
             </span>
           </div>
         </button>
@@ -103,7 +110,9 @@ export function NewsCard({
           <button
             type="button"
             aria-label={
-              followed ? `取消关注：${event.title}` : `关注事件：${event.title}`
+              followed
+                ? t("unfollowEvent", { title: event.title })
+                : t("followEvent", { title: event.title })
             }
             aria-pressed={followed}
             className={cn(
@@ -114,7 +123,7 @@ export function NewsCard({
             )}
             data-testid={`follow-${event.id}`}
             onClick={() => onToggleFollow(event.id)}
-            title={followed ? "取消关注" : "关注事件"}
+            title={followed ? t("unfollow") : t("follow")}
           >
             {followed ? (
               <BookmarkCheck aria-hidden="true" className="size-4" />
@@ -133,8 +142,10 @@ export function NewsCard({
         tabIndex={-1}
       >
         <Network aria-hidden="true" className="size-3.5 text-white/34" />
-        <span className="min-w-0 flex-1">{event.relationLabel}</span>
-        <span className="shrink-0 text-white/28">事件关联</span>
+        <span className="min-w-0 flex-1">
+          {formatRelationLabel(event.relationLabel, language)}
+        </span>
+        <span className="shrink-0 text-white/28">{t("eventRelations")}</span>
         <ChevronRight aria-hidden="true" className="size-3.5" />
       </button>
     </article>

@@ -1,15 +1,17 @@
 import { Database, FlaskConical, Radio } from "lucide-react";
 
+import { useLanguage } from "@/i18n/language-provider";
+import { getFeedMessage } from "@/i18n/messages";
 import { cn } from "@/lib/cn";
 import type { FeedMode, FeedSyncState } from "@/types/news";
 
 interface DataNoticeProps {
   mode: FeedMode;
   syncState: FeedSyncState;
-  message: string;
 }
 
-export function DataNotice({ mode, syncState, message }: DataNoticeProps) {
+export function DataNotice({ mode, syncState }: DataNoticeProps) {
+  const { language, t } = useLanguage();
   const isDemo = mode === "demo";
   const isSnapshot = mode === "snapshot";
 
@@ -47,13 +49,13 @@ export function DataNotice({ mode, syncState, message }: DataNoticeProps) {
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold text-white">
           {isDemo
-            ? "演示数据 · 非实时新闻"
+            ? t("demoNoticeTitle")
             : isSnapshot
-              ? "预览快照 · 非实时新闻"
-              : "后端数据 · 事件接口已连接"}
+              ? t("snapshotNoticeTitle")
+              : t("liveNoticeTitle")}
         </p>
         <p className="mt-0.5 truncate text-[10px] text-white/48">
-          {syncState === "checking" ? "正在尝试连接后端事件接口" : message}
+          {getFeedMessage(mode, syncState, language)}
         </p>
       </div>
       <span
@@ -69,10 +71,10 @@ export function DataNotice({ mode, syncState, message }: DataNoticeProps) {
         {syncState === "connected"
           ? "API"
           : syncState === "snapshot"
-            ? "快照"
+            ? t("snapshot")
             : syncState === "checking"
-              ? "同步中"
-              : "本地"}
+              ? t("syncing")
+              : t("local")}
       </span>
     </div>
   );

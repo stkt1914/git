@@ -1,5 +1,6 @@
 import { Bookmark, ScanSearch } from "lucide-react";
 
+import { useLanguage } from "@/i18n/language-provider";
 import { cn } from "@/lib/cn";
 import type { FeedTab, NewsCategoryFilter, NewsEvent } from "@/types/news";
 
@@ -22,6 +23,8 @@ export function NewsFeed({
   onOpen,
   onToggleFollow,
 }: NewsFeedProps) {
+  const { t } = useLanguage();
+
   if (events.length === 0) {
     const isFollowing = tab === "following";
     const Icon = isFollowing ? Bookmark : ScanSearch;
@@ -33,12 +36,10 @@ export function NewsFeed({
             <Icon aria-hidden="true" className="size-5" />
           </div>
           <p className="mt-4 text-sm font-medium text-white/76">
-            {isFollowing ? "暂无关注事件" : "当前分类暂无事件"}
+            {isFollowing ? t("noFollowingEvents") : t("noCategoryEvents")}
           </p>
           <p className="mt-1 text-xs leading-6 text-white/38">
-            {isFollowing
-              ? "在推荐流中点击书签图标，即可把事件加入关注。"
-              : "可以切换分类，或者在搜索中查看全部演示事件。"}
+            {isFollowing ? t("noFollowingHint") : t("noCategoryHint")}
           </p>
         </div>
       </div>

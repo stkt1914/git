@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Radio } from "lucide-react";
 
 import { useFollowedEvents } from "@/hooks/use-followed-events";
+import { useLanguage } from "@/i18n/language-provider";
+import { getCategoryLabel } from "@/i18n/messages";
 import { createDemoFeedState, requestNewsFeed } from "@/lib/api";
 import { formatEventDate } from "@/lib/format";
 import type { FeedState, FeedTab, NewsCategoryFilter } from "@/types/news";
@@ -16,6 +18,7 @@ import { SearchSheet } from "./search-sheet";
 import { TopBar } from "./top-bar";
 
 export function NewsDashboard() {
+  const { language, t } = useLanguage();
   const [feed, setFeed] = useState<FeedState>(() => createDemoFeedState());
   const [activeTab, setActiveTab] = useState<FeedTab>("recommended");
   const [selectedCategory, setSelectedCategory] =
@@ -54,8 +57,8 @@ export function NewsDashboard() {
   const selectedEvent =
     feed.items.find((event) => event.id === selectedEventId) ?? null;
   const dateLabel = feed.items[0]
-    ? formatEventDate(feed.items[0].publishedAt)
-    : "今日";
+    ? formatEventDate(feed.items[0].publishedAt, language)
+    : t("today");
 
   const closeDetail = useCallback(() => setSelectedEventId(null), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
@@ -86,11 +89,15 @@ export function NewsDashboard() {
     setCategoryOpen(false);
   }
 
-  const heading = activeTab === "following" ? "我的关注" : "今日热点";
+  const heading = activeTab === "following" ? t("myFollowing") : t("todayHot");
   const kicker =
     activeTab === "following"
-      ? "WATCHLIST / 演示关注流"
-      : `DAILY SIGNAL / ${selectedCategory === "全部" ? "全类型" : selectedCategory}`;
+      ? t("watchlistKicker")
+      : `${t("dailySignal")} / ${
+          selectedCategory === "全部"
+            ? t("allTypesShort")
+            : getCategoryLabel(selectedCategory, language)
+        }`;
 
   return (
     <div className="min-h-full">
@@ -118,14 +125,15 @@ export function NewsDashboard() {
                 <p className="text-[9px] font-medium tracking-[0.18em] text-white/30 uppercase">
                   {kicker} ·{" "}
                   {feed.mode === "demo"
-                    ? "演示数据 · 非实时"
+                    ? t("demoDataNonRealtime")
                     : feed.mode === "snapshot"
-                      ? "预览快照 · 非实时"
-                      : "API 数据"}
+                      ? t("snapshotNonRealtime")
+                      : t("apiData")}
                 </p>
                 <h1
                   id="feed-heading"
                   className="mt-1 text-[26px] font-semibold tracking-normal text-white/94"
+                  data-testid="feed-heading"
                 >
                   {heading}
                 </h1>
@@ -136,15 +144,15 @@ export function NewsDashboard() {
               >
                 <p className="text-[10px] text-white/40">
                   {feed.mode === "demo"
-                    ? "演示样本日"
+                    ? t("demoSampleDay")
                     : feed.mode === "snapshot"
-                      ? "采集快照"
-                      : "最新更新"}{" "}
+                      ? t("collectionSnapshot")
+                      : t("latestUpdate")}{" "}
                   · {dateLabel}
                 </p>
                 <p className="mt-1 flex items-center justify-end gap-1.5 text-[10px] text-white/28">
                   <Radio aria-hidden="true" className="size-3" />
-                  {visibleEvents.length} 个事件
+                  {t("eventsCount", { count: visibleEvents.length })}
                 </p>
               </div>
             </div>

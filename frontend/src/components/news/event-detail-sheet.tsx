@@ -11,6 +11,8 @@ import {
 
 import { getCategoryVisual } from "@/data/category-config";
 import { useDialogDismiss } from "@/hooks/use-dialog-dismiss";
+import { useLanguage } from "@/i18n/language-provider";
+import { getCategoryLabel } from "@/i18n/messages";
 import { formatEventTime, formatLanguageList } from "@/lib/format";
 import type { NewsEvent, NewsSource } from "@/types/news";
 
@@ -29,6 +31,7 @@ export function EventDetailSheet({
   onClose,
   onSelectEvent,
 }: EventDetailSheetProps) {
+  const { language, t } = useLanguage();
   const visual = getCategoryVisual(event.category);
   const relatedEvents = event.relatedEventIds
     .map((id) => events.find((item) => item.id === id))
@@ -38,7 +41,7 @@ export function EventDetailSheet({
 
   return (
     <div
-      aria-label={`事件详情：${event.title}`}
+      aria-label={t("eventDetailLabel", { title: event.title })}
       aria-modal="true"
       className="animate-overlay-in fixed inset-0 z-50 flex items-stretch bg-[#01040c]/68 p-2 pt-[max(4rem,calc(env(safe-area-inset-top)+0.75rem))] backdrop-blur-md sm:justify-end sm:p-4"
       data-testid="event-detail"
@@ -46,7 +49,7 @@ export function EventDetailSheet({
     >
       <button
         type="button"
-        aria-label="关闭事件详情"
+        aria-label={t("closeEventDetail")}
         className="absolute inset-0 cursor-default"
         onClick={onClose}
         tabIndex={-1}
@@ -67,18 +70,18 @@ export function EventDetailSheet({
               }}
             >
               <visual.icon className="size-3" strokeWidth={1.8} />
-              {event.category}
+              {getCategoryLabel(event.category, language)}
             </span>
             <span className="rounded-full border border-amber-200/16 bg-amber-200/8 px-2.5 py-1 text-[10px] text-amber-100/70">
-              {event.isDemo ? "演示事件" : "后端事件"}
+              {event.isDemo ? t("demoEvent") : t("backendEvent")}
             </span>
           </div>
           <button
             type="button"
-            aria-label="关闭事件详情"
+            aria-label={t("closeEventDetail")}
             className="grid size-9 place-items-center rounded-[13px] border border-white/8 bg-white/[0.04] text-white/48 transition hover:bg-white/10 hover:text-white"
             onClick={onClose}
-            title="关闭"
+            title={t("close")}
           >
             <X aria-hidden="true" className="size-4" />
           </button>
@@ -92,16 +95,20 @@ export function EventDetailSheet({
         </p>
 
         <div className="mt-5 grid grid-cols-3 divide-x divide-white/8 rounded-[18px] border border-white/8 bg-black/12 py-3">
-          <DetailMetric value={event.sourceCount} label="来源" />
-          <DetailMetric value={event.reportCount} label="报道" />
-          <DetailMetric value={event.languages.length} label="语言" />
+          <DetailMetric value={event.sourceCount} label={t("sources")} />
+          <DetailMetric value={event.reportCount} label={t("reports")} />
+          <DetailMetric value={event.languages.length} label={t("languages")} />
         </div>
 
         <div className="mt-6 flex items-center gap-2 border-b border-white/8 pb-3">
           <Network aria-hidden="true" className="size-4 text-emerald-200/70" />
-          <h3 className="text-sm font-semibold text-white/78">事件关联</h3>
+          <h3 className="text-sm font-semibold text-white/78">
+            {t("eventRelations")}
+          </h3>
           <span className="ml-auto text-[10px] text-white/28">
-            {formatEventTime(event.updatedAt)} 更新
+            {t("updated", {
+              time: formatEventTime(event.updatedAt, language),
+            })}
           </span>
         </div>
 
@@ -138,15 +145,17 @@ export function EventDetailSheet({
           </ol>
         ) : (
           <p className="mt-4 rounded-[16px] border border-white/7 bg-white/[0.03] px-3 py-3 text-[11px] leading-5 text-white/36">
-            后端事件列表接口尚未返回关联轨迹。
+            {t("backendNoRelations")}
           </p>
         )}
 
         <div className="mt-6 flex items-center gap-2 border-b border-white/8 pb-3">
           <Radio aria-hidden="true" className="size-4 text-sky-200/70" />
-          <h3 className="text-sm font-semibold text-white/78">来源追溯</h3>
+          <h3 className="text-sm font-semibold text-white/78">
+            {t("sourceTrace")}
+          </h3>
           <span className="ml-auto text-[10px] text-white/28">
-            {event.sourceCount} 家来源
+            {t("sourceCount", { count: event.sourceCount })}
           </span>
         </div>
 
@@ -156,22 +165,22 @@ export function EventDetailSheet({
               <SourceTraceItem key={source.id} source={source} />
             ))}
             <p className="px-1 pt-1 text-[9px] leading-4 text-white/24">
-              {event.isDemo
-                ? "演示数据不包含可访问的原始报道链接。"
-                : "“原文”链接由 RSS 条目提供；平台当前只展示标题、摘要、发布时间和来源链接。"}
+              {event.isDemo ? t("demoNoLinks") : t("rssNotice")}
             </p>
           </div>
         ) : (
           <p className="mt-4 text-[11px] leading-5 text-white/36">
-            当前事件接口未返回来源明细。
+            {t("noSourceDetails")}
           </p>
         )}
 
         <div className="mt-6 flex items-center gap-2 border-b border-white/8 pb-3">
           <Languages aria-hidden="true" className="size-4 text-amber-200/70" />
-          <h3 className="text-sm font-semibold text-white/78">关联事件</h3>
+          <h3 className="text-sm font-semibold text-white/78">
+            {t("relatedEvents")}
+          </h3>
           <span className="ml-auto text-[10px] text-white/28">
-            {formatLanguageList(event.languages)}
+            {formatLanguageList(event.languages, language)}
           </span>
         </div>
 
@@ -200,7 +209,7 @@ export function EventDetailSheet({
           </div>
         ) : (
           <p className="mt-4 text-[11px] leading-5 text-white/36">
-            当前事件暂无关联事件。
+            {t("noRelatedEvents")}
           </p>
         )}
       </article>
@@ -209,6 +218,7 @@ export function EventDetailSheet({
 }
 
 function SourceTraceItem({ source }: { source: NewsSource }) {
+  const { t } = useLanguage();
   const content = (
     <>
       <span className="grid size-8 shrink-0 place-items-center rounded-[11px] border border-white/10 bg-white/[0.055] text-[11px] font-semibold text-white/70">
@@ -235,7 +245,7 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
       >
         {content}
         <span className="flex shrink-0 items-center gap-1 rounded-full border border-sky-200/14 bg-sky-200/8 px-2 py-1 text-[8px] text-sky-100/65">
-          原文
+          {t("original")}
           <ExternalLink aria-hidden="true" className="size-2.5" />
         </span>
       </a>
@@ -246,7 +256,7 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
     <div className="flex items-center gap-3 rounded-[16px] border border-white/7 bg-white/[0.025] px-3 py-2.5">
       {content}
       <span className="shrink-0 rounded-full border border-amber-200/12 bg-amber-200/6 px-2 py-0.5 text-[8px] text-amber-100/50">
-        演示
+        {t("demo")}
       </span>
     </div>
   );

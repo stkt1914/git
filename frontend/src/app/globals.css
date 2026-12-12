@@ -22,7 +22,8 @@ body {
   background: #000000;
   color: var(--page-text);
   font-family:
-    "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC",
+    sans-serif;
 }
 
 button,

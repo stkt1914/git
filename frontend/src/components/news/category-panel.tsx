@@ -1,6 +1,8 @@
 import { Layers3 } from "lucide-react";
 
 import { CATEGORY_FILTERS, CATEGORY_VISUALS } from "@/data/category-config";
+import { useLanguage } from "@/i18n/language-provider";
+import { getCategoryLabel } from "@/i18n/messages";
 import { cn } from "@/lib/cn";
 import type { NewsCategoryFilter } from "@/types/news";
 
@@ -15,6 +17,8 @@ export function CategoryPanel({
   selected,
   onSelect,
 }: CategoryPanelProps) {
+  const { language, t } = useLanguage();
+
   return (
     <div
       aria-hidden={!open}
@@ -31,10 +35,10 @@ export function CategoryPanel({
           <div className="mb-2.5 flex items-center justify-between px-0.5">
             <div className="flex items-center gap-2 text-xs font-medium text-white/64">
               <Layers3 aria-hidden="true" className="size-3.5" />
-              全部类型
+              {t("allTypes")}
             </div>
             <span className="text-[10px] tracking-[0.16em] text-white/32 uppercase">
-              6 categories
+              {t("categoriesCount")}
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -65,7 +69,7 @@ export function CategoryPanel({
                         visual?.accent ?? "rgba(255,255,255,0.72)",
                     }}
                   />
-                  {category}
+                  {getCategoryLabel(category, language)}
                 </button>
               );
             })}

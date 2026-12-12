@@ -127,7 +127,7 @@ $env:PYTHONPATH = "backend"
 ## 9. 预览部署边界
 
 - 当前手机验收地址为
-  <https://preview-15e6b9146a9d1f7c63a19e61.poteto.best>。
+  <https://preview-2b71ecf4f0970877a0b48f7e.poteto.best>。
 - 该地址是从 `data/zhilan.db` 导出的 24 条真实新闻只读快照，不是实时采集
   服务；界面明确标记“预览快照 · 非实时”，重新发布前不会更新。
 - Poteto 预览使用临时 SQLite 文件 `/tmp/zhilan.db`，容器重启会恢复种子数据。

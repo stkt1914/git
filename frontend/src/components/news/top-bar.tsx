@@ -1,5 +1,6 @@
 import { ChevronDown, Search } from "lucide-react";
 
+import { useLanguage } from "@/i18n/language-provider";
 import { cn } from "@/lib/cn";
 import type { FeedTab } from "@/types/news";
 
@@ -16,17 +17,29 @@ export function TopBar({
   onTabChange,
   onSearchOpen,
 }: TopBarProps) {
+  const { language, t, toggleLanguage } = useLanguage();
+
   return (
-    <header className="relative flex items-center justify-center">
+    <header className="grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-2">
+      <button
+        type="button"
+        aria-label={t("languageSwitchLabel")}
+        className="liquid-panel grid size-10 place-items-center justify-self-start rounded-full text-[10px] font-semibold text-white/58 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200"
+        data-testid="language-toggle"
+        onClick={toggleLanguage}
+        title={t("languageSwitchTitle")}
+      >
+        {language === "zh" ? "EN" : "中文"}
+      </button>
       <div
-        className="liquid-panel flex shrink-0 items-center rounded-full p-1"
+        className="liquid-panel flex min-w-0 items-center justify-self-center rounded-full p-1"
         data-testid="feed-tabs"
       >
         <button
           type="button"
           aria-expanded={categoryOpen}
           className={cn(
-            "flex h-8 items-center gap-1 rounded-full px-4 text-[13px] font-medium transition",
+            "flex h-8 items-center gap-1 rounded-full px-3 text-[13px] font-medium transition",
             activeTab === "recommended"
               ? "bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
               : "text-white/58 hover:text-white",
@@ -34,7 +47,7 @@ export function TopBar({
           data-testid="tab-recommended"
           onClick={() => onTabChange("recommended")}
         >
-          推荐
+          {t("recommended")}
           <ChevronDown
             aria-hidden="true"
             className={cn(
@@ -47,7 +60,7 @@ export function TopBar({
         <button
           type="button"
           className={cn(
-            "h-8 rounded-full px-4 text-[13px] font-medium transition",
+            "h-8 rounded-full px-3 text-[13px] font-medium transition",
             activeTab === "following"
               ? "bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
               : "text-white/58 hover:text-white",
@@ -55,25 +68,19 @@ export function TopBar({
           data-testid="tab-following"
           onClick={() => onTabChange("following")}
         >
-          关注
+          {t("following")}
         </button>
       </div>
-      <div className="absolute right-0">
-        <button
-          type="button"
-          aria-label="打开搜索"
-          className="liquid-panel grid size-10 place-items-center rounded-full text-white/58 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200"
-          data-testid="open-search"
-          onClick={onSearchOpen}
-          title="搜索新闻"
-        >
-          <Search
-            aria-hidden="true"
-            className="size-[17px]"
-            strokeWidth={1.8}
-          />
-        </button>
-      </div>
+      <button
+        type="button"
+        aria-label={t("openSearch")}
+        className="liquid-panel grid size-10 place-items-center justify-self-end rounded-full text-white/58 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200"
+        data-testid="open-search"
+        onClick={onSearchOpen}
+        title={t("searchNews")}
+      >
+        <Search aria-hidden="true" className="size-[17px]" strokeWidth={1.8} />
+      </button>
     </header>
   );
 }

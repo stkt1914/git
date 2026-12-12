@@ -48,11 +48,14 @@ flowchart LR
 职责：
 
 - 提供新闻事件列表、事件详情、多媒体报道对照和来源追溯界面。
+- 提供中英双语界面，默认中文并持久化语言偏好；新闻原文不自动翻译。
 - 维护加载、空状态、错误状态和无障碍交互。
 - 按 `docs/api.md` 的约定调用后端接口。
 - 不在浏览器端保存真实密钥。
 
-当前状态：已实现手机尺寸新闻首页、关注、详情和独立信源管理页。桌面端只提供 `393 × 852` 手机预览容器。
+当前状态：已实现手机尺寸新闻首页、关注、详情、中英双语切换和独立信源管理页。
+桌面端只提供 `393 × 852` 手机预览容器。语言状态由
+`frontend/src/i18n/` 统一管理，界面文案不得散落硬编码。
 
 ### 3.2 API 层
 
@@ -206,11 +209,15 @@ flowchart LR
 地址，不依赖手机端直连后端端口。
 
 当前手机验收地址
-<https://preview-15e6b9146a9d1f7c63a19e61.poteto.best> 使用静态导出方案：
+<https://preview-2b71ecf4f0970877a0b48f7e.poteto.best> 使用静态导出方案：
 构建时从 `data/zhilan.db` 生成 `frontend/public/data/news.json`，前端在
 `NEXT_PUBLIC_STATIC_PREVIEW=true` 且 API 不可用时读取该快照。快照包含 24 条
 真实采集新闻，但它是只读数据，不会自动更新，界面必须持续标注“预览快照 ·
 非实时”。静态预览不包含运行中的 FastAPI 写入能力。
+
+静态制品由 `frontend/poteto.static.json` 指定输出目录，发布流程为
+`pnpm --dir frontend build:static` → `poteto build` → `poteto deploy --prebuilt`。
+`.next-static/` 和 `.poteto/` 都是构建产物，不进入 Git。
 
 Poteto 预览当前没有持久卷授权，启动脚本使用 `/tmp/zhilan.db` 作为临时数据库；
 根文件系统保持只读，种子数据库从 `/app/seed/zhilan.db` 复制。预览重启、重新

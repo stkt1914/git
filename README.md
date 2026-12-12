@@ -16,6 +16,7 @@
 ## 当前能力
 
 - 移动端优先的液态玻璃新闻情报首页
+- 中英双语界面：默认中文，可切换英文，刷新后保持语言偏好
 - 深蓝黑背景与高透明度玻璃新闻卡片
 - “推荐 / 关注”双视图与全类型新闻下拉筛选
 - 关注状态、事件关联详情和来源追溯
@@ -58,7 +59,7 @@ The Guardian World、NPR News、国家统计局中文最新发布、联合国新
 | 首页 `/`   | 桌面端显示 393 × 852 手机预览框，四周保持黑色    |
 | 手机应用   | `/app` 内嵌手机视图，移动端全屏、桌面端固定尺寸  |
 | 信源管理   | `/sources` 桌面手机预览，`/app/sources` 手机页面 |
-| 顶部导航   | 仅保留居中“推荐 / 关注”切换                      |
+| 顶部导航   | 左侧语言切换、居中“推荐 / 关注”、右侧搜索入口    |
 | 分类下拉   | 点击“推荐”展开全部内置类型并筛选新闻             |
 | 搜索入口   | 顶部右侧搜索按钮打开事件、来源和主题检索         |
 | 关注视图   | 展示已关注事件，支持在卡片内取消关注             |
@@ -67,6 +68,11 @@ The Guardian World、NPR News、国家统计局中文最新发布、联合国新
 | 信源管理   | 查看来源类型、最近检测/采集时间和手动操作状态    |
 
 演示数据位于 `frontend/src/data/demo-events.ts`。新闻源名称、时间和事件关系均为虚构设计样本。
+
+界面文案通过 `frontend/src/i18n/messages.ts` 统一维护，默认语言为中文。右上角
+`EN` 按钮可切换到英文，英文模式下按钮显示为“中文”。语言偏好保存在浏览器
+`localStorage` 的 `zhilan-language-v1` 键中，刷新后继续生效。新闻标题、摘要和
+媒体名称保留原始语言，不做机器翻译，避免改变来源语义。
 
 真实新闻来源会显示为可点击的“原文”链接；当前演示来源保持不可点击并明确标记。
 
@@ -164,7 +170,7 @@ pnpm preview
 
 当前可用于手机验收的 HTTPS 地址为：
 
-<https://preview-15e6b9146a9d1f7c63a19e61.poteto.best>
+<https://preview-2b71ecf4f0970877a0b48f7e.poteto.best>
 
 该地址是由 `data/zhilan.db` 中 24 条真实采集新闻导出的**只读预览快照**，
 不是实时新闻服务。页面会明确显示“预览快照 · 非实时”；快照不会因后端采集
@@ -177,13 +183,14 @@ pnpm preview
 时会把只读种子数据库复制到 `/tmp/zhilan.db`；预览重启会重置数据，不能作为
 正式生产数据库。正式部署需要单独申请持久卷并重新执行来源验证。
 
-先执行本地和远端预检，确认返回 `ok: true` 后再发布：
+先执行本地预检，确认返回 `ok: true` 后再发布：
 
 ```powershell
 $poteto = "$env:LOCALAPPDATA\Programs\Poteto\bin\poteto.cmd"
 & $poteto plan "D:\work--contest" --preview --json
-& $poteto plan "D:\work--contest" --remote --project "899ec613bbba69f84ace9d5e" --preview --json
-& $poteto deploy "D:\work--contest" --remote-build --project "899ec613bbba69f84ace9d5e" --preview --url-only
+pnpm --dir frontend build:static
+& $poteto build "D:\work--contest\frontend" --config "D:\work--contest\frontend\poteto.static.json"
+& $poteto deploy "D:\work--contest\frontend" --prebuilt --project "899ec613bbba69f84ace9d5e" --preview --url-only
 ```
 
 部署完成后，Poteto 返回的 HTTPS 地址即为手机验收地址。凭据只通过
@@ -229,6 +236,7 @@ Playwright 使用本机 Chrome，测试截图输出到 `frontend/test-results/`�
 │   ├── src/components/admin/ # 手机信源管理组件
 │   ├── src/data/             # 演示数据与分类视觉配置
 │   ├── src/hooks/            # 关注状态与弹层行为
+│   ├── src/i18n/             # 中英文文案、语言状态与持久化
 │   ├── src/lib/              # API 回退、格式化与样式工具
 │   ├── src/types/            # TypeScript 领域类型
 │   └── playwright.config.ts

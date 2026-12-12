@@ -8,11 +8,17 @@ Next.js、TypeScript 与 Tailwind CSS 前端工程。当前实现移动端优先
 - `/app`：实际移动端应用，包含推荐/关注、分类和事件详情
 - `/sources`：信源管理手机预览容器
 - `/app/sources`：信源管理页面，可采集、暂停和恢复来源
+- 顶部语言按钮：默认中文，可切换英文，刷新后保持偏好
 - 标题区与新闻卡片：明确标记演示数据或后端连接状态
 - 事件详情：手机端可上下滑动，真实新闻来源可打开原文 URL
 - 演示数据：`src/data/demo-events.ts`
 
 页面默认通过同源 `/api/backend` 代理请求后端新闻接口。后端不可用或无新闻时回退到本地演示数据，不把 mock 内容标记为实时新闻。
+
+中英文文案集中在 `src/i18n/messages.ts`，语言状态由
+`src/i18n/language-provider.tsx` 管理。默认语言为 `zh`，切换后同步更新
+`<html lang>` 和页面标题，并写入 `localStorage` 的 `zhilan-language-v1`。
+新闻标题、摘要和媒体名称保持来源原文，不做机器翻译。
 
 环境变量：
 
@@ -41,7 +47,7 @@ pnpm preview
 
 当前可分享的手机验收地址：
 
-<https://preview-15e6b9146a9d1f7c63a19e61.poteto.best>
+<https://preview-2b71ecf4f0970877a0b48f7e.poteto.best>
 
 该地址使用从 `data/zhilan.db` 导出的 24 条真实新闻只读快照，页面明确标记
 “预览快照 · 非实时”。重新生成静态成品使用：
@@ -49,6 +55,10 @@ pnpm preview
 ```powershell
 pnpm --dir frontend build:static
 ```
+
+静态制品通过 `poteto.static.json` 指定 `.next-static` 输出目录。Poteto 发布时
+先执行 `poteto build` 打包，再使用 `poteto deploy --prebuilt` 上传；不要提交
+`.next-static/` 或 `.poteto/` 运行时制品。
 
 ## 检查
 

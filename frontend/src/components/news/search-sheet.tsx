@@ -6,6 +6,8 @@ import { ChevronRight, Search, X } from "lucide-react";
 
 import { getCategoryVisual } from "@/data/category-config";
 import { useDialogDismiss } from "@/hooks/use-dialog-dismiss";
+import { useLanguage } from "@/i18n/language-provider";
+import { getCategoryLabel, getSuggestedKeywords } from "@/i18n/messages";
 import { formatEventTime } from "@/lib/format";
 import type { FeedMode, NewsEvent } from "@/types/news";
 
@@ -16,7 +18,12 @@ interface SearchSheetProps {
   onSelectEvent: (eventId: string) => void;
 }
 
-const SUGGESTED_KEYWORDS = ["能源", "芯片", "供应链", "海上"];
+const SEARCH_ALIASES: Record<string, string[]> = {
+  energy: ["能源"],
+  chips: ["芯片", "半导体"],
+  "supply chain": ["供应链"],
+  maritime: ["海上"],
+};
 
 export function SearchSheet({
   events,
@@ -24,6 +31,7 @@ export function SearchSheet({
   onClose,
   onSelectEvent,
 }: SearchSheetProps) {
+  const { language, t } = useLanguage();
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -35,24 +43,33 @@ export function SearchSheet({
   }, []);
 
   const filteredEvents = useMemo(() => {
-    const keyword = deferredQuery.trim().toLocaleLowerCase("zh-CN");
+    const keyword = deferredQuery
+      .trim()
+      .toLocaleLowerCase(language === "en" ? "en-US" : "zh-CN");
     if (!keyword) {
       return events;
     }
 
-    return events.filter((event) =>
-      [
+    const aliases = SEARCH_ALIASES[keyword] ?? [];
+
+    return events.filter((event) => {
+      const searchable = [
         event.title,
         event.summary,
         event.category,
+        getCategoryLabel(event.category, language),
         ...event.tags,
         ...event.sources.map((source) => source.name),
       ]
         .join(" ")
-        .toLocaleLowerCase("zh-CN")
-        .includes(keyword),
-    );
-  }, [deferredQuery, events]);
+        .toLocaleLowerCase(language === "en" ? "en-US" : "zh-CN");
+
+      return (
+        searchable.includes(keyword) ||
+        aliases.some((alias) => searchable.includes(alias))
+      );
+    });
+  }, [deferredQuery, events, language]);
 
   function handleSelect(eventId: string) {
     onSelectEvent(eventId);
@@ -60,7 +77,7 @@ export function SearchSheet({
 
   return (
     <div
-      aria-label="搜索新闻事件"
+      aria-label={t("searchDialogLabel")}
       aria-modal="true"
       className="animate-overlay-in fixed inset-0 z-50 bg-[#020a08]/62 p-3 pt-[max(4.5rem,calc(env(safe-area-inset-top)+1rem))] backdrop-blur-md sm:p-6 sm:pt-20"
       data-testid="search-sheet"
@@ -68,7 +85,7 @@ export function SearchSheet({
     >
       <button
         type="button"
-        aria-label="关闭搜索"
+        aria-label={t("closeSearch")}
         className="absolute inset-0 cursor-default"
         onClick={onClose}
         tabIndex={-1}
@@ -84,24 +101,26 @@ export function SearchSheet({
             ref={inputRef}
             type="search"
             className="h-12 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/28"
-            placeholder="搜索事件、来源或主题"
+            placeholder={t("searchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
           <button
             type="button"
-            aria-label="关闭搜索"
+            aria-label={t("closeSearch")}
             className="grid size-8 shrink-0 place-items-center rounded-[11px] text-white/42 transition hover:bg-white/8 hover:text-white"
             onClick={onClose}
-            title="关闭"
+            title={t("close")}
           >
             <X aria-hidden="true" className="size-4" />
           </button>
         </div>
 
         <div className="flex scrollbar-none items-center gap-2 overflow-x-auto px-1 py-3">
-          <span className="shrink-0 text-[10px] text-white/28">建议</span>
-          {SUGGESTED_KEYWORDS.map((keyword) => (
+          <span className="shrink-0 text-[10px] text-white/28">
+            {t("suggested")}
+          </span>
+          {getSuggestedKeywords(language).map((keyword) => (
             <button
               key={keyword}
               type="button"
@@ -112,7 +131,7 @@ export function SearchSheet({
             </button>
           ))}
           <span className="ml-auto shrink-0 text-[10px] text-white/24 tabular-nums">
-            {filteredEvents.length} 个事件
+            {t("eventsCount", { count: filteredEvents.length })}
           </span>
         </div>
 
@@ -144,17 +163,17 @@ export function SearchSheet({
                     <span className="min-w-0 flex-1">
                       <span className="mb-1 flex items-center gap-1.5 text-[9px]">
                         <span style={{ color: visual.accent }}>
-                          {event.category}
+                          {getCategoryLabel(event.category, language)}
                         </span>
                         <span className="rounded-full border border-amber-200/14 bg-amber-200/7 px-1.5 py-0.5 text-amber-100/60">
                           {event.isDemo
-                            ? "演示"
+                            ? t("demo")
                             : mode === "snapshot"
-                              ? "快照"
-                              : "API"}
+                              ? t("snapshot")
+                              : t("api")}
                         </span>
                         <span className="text-white/24">
-                          {formatEventTime(event.publishedAt)}
+                          {formatEventTime(event.publishedAt, language)}
                         </span>
                       </span>
                       <span className="line-clamp-1 text-[13px] font-medium text-white/78 group-hover:text-white">
@@ -165,7 +184,7 @@ export function SearchSheet({
                           ? event.sources
                               .map((source) => source.name)
                               .join(" · ")
-                          : `${event.sourceCount} 家来源`}
+                          : t("sourceCount", { count: event.sourceCount })}
                       </span>
                     </span>
                     <ChevronRight
@@ -180,10 +199,10 @@ export function SearchSheet({
             <div className="grid min-h-40 place-items-center px-6 text-center">
               <div>
                 <p className="text-sm font-medium text-white/64">
-                  未找到匹配事件
+                  {t("noResults")}
                 </p>
                 <p className="mt-1 text-xs text-white/30">
-                  尝试搜索“能源”“芯片”或“供应链”。
+                  {t("noResultsHint")}
                 </p>
               </div>
             </div>

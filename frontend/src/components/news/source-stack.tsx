@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/i18n/language-provider";
 import type { NewsSource } from "@/types/news";
 
 interface SourceStackProps {
@@ -8,11 +11,14 @@ interface SourceStackProps {
 const AVATAR_COLORS = ["#205b55", "#70502c", "#3c5270", "#70434a", "#586533"];
 
 export function SourceStack({ sources, sourceCount }: SourceStackProps) {
+  const { language, t } = useLanguage();
   const visibleSources = sources.slice(0, 3);
   const sourceNames =
     sources.length > 0
-      ? sources.map((source) => source.name).join("、")
-      : `${sourceCount} 家来源`;
+      ? sources
+          .map((source) => source.name)
+          .join(language === "en" ? ", " : "、")
+      : t("sourceCount", { count: sourceCount });
 
   return (
     <div className="flex min-w-0 items-center gap-2" title={sourceNames}>
@@ -36,8 +42,12 @@ export function SourceStack({ sources, sourceCount }: SourceStackProps) {
       </div>
       <span className="text-[10px] leading-4 font-medium text-white/58">
         {sources.length > 0
-          ? `${sources[0].name}${sources.length > 1 ? ` 等 ${sourceCount} 家` : ""}`
-          : `${sourceCount} 家来源`}
+          ? language === "en"
+            ? `${sources[0].name}${
+                sourceCount > 1 ? ` +${sourceCount - 1} more` : ""
+              }`
+            : `${sources[0].name}${sourceCount > 1 ? ` 等 ${sourceCount} 家` : ""}`
+          : t("sourceCount", { count: sourceCount })}
       </span>
     </div>
   );

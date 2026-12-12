@@ -13,6 +13,8 @@ import {
   Radio,
 } from "lucide-react";
 
+import { useLanguage } from "@/i18n/language-provider";
+import type { MessageKey } from "@/i18n/messages";
 import { apiUrl } from "@/lib/api-base";
 import { cn } from "@/lib/cn";
 
@@ -56,16 +58,17 @@ interface SourceStatusPayload {
   }>;
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  valid: "可用",
-  stale: "内容过期",
-  invalid: "格式异常",
-  restricted: "访问受限",
-  available_webpage: "网页待审核",
-  unknown: "未检测",
+const STATUS_MESSAGE_KEYS: Record<string, MessageKey> = {
+  valid: "statusValid",
+  stale: "statusStale",
+  invalid: "statusInvalid",
+  restricted: "statusRestricted",
+  available_webpage: "statusAvailableWebpage",
+  unknown: "statusUnknown",
 };
 
 export function SourceAdmin() {
+  const { language, t } = useLanguage();
   const [sources, setSources] = useState<SourceRecord[]>([]);
   const [statusById, setStatusById] = useState<
     Record<string, SourceStatusPayload["items"][number]>
@@ -82,11 +85,11 @@ export function SourceAdmin() {
       setSources(payload.sources.items);
       setStatusById(payload.statusById);
     } catch {
-      setError("无法连接后端。请确认 FastAPI 已在 8000 端口运行。");
+      setError(t("backendError"));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     let active = true;
@@ -102,7 +105,7 @@ export function SourceAdmin() {
       },
       () => {
         if (active) {
-          setError("无法连接后端。请确认 FastAPI 已在 8000 端口运行。");
+          setError(t("backendError"));
           setLoading(false);
         }
       },
@@ -111,7 +114,7 @@ export function SourceAdmin() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [t]);
 
   const enabledCount = useMemo(
     () => sources.filter((source) => source.enabled && !source.paused).length,
@@ -136,11 +139,13 @@ export function SourceAdmin() {
         const payload = (await response.json()) as {
           error?: { message?: string };
         };
-        throw new Error(payload.error?.message || "操作失败");
+        throw new Error(payload.error?.message || t("actionFailed"));
       }
       await loadSources();
     } catch (actionError) {
-      setError(actionError instanceof Error ? actionError.message : "操作失败");
+      setError(
+        actionError instanceof Error ? actionError.message : t("actionFailed"),
+      );
     } finally {
       setBusySourceId(null);
     }
@@ -150,25 +155,27 @@ export function SourceAdmin() {
     <main className="min-h-full px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-10">
       <header className="liquid-panel flex items-center gap-3 rounded-[22px] px-3 py-3">
         <Link
-          aria-label="返回新闻首页"
+          aria-label={t("backHome")}
           className="grid size-9 place-items-center rounded-[13px] border border-white/10 bg-white/[0.05] text-white/58"
           href="/app"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 className="text-base font-semibold text-white/90">信源管理</h1>
+          <h1 className="text-base font-semibold text-white/90">
+            {t("sourceManagement")}
+          </h1>
           <p className="mt-0.5 text-[9px] tracking-[0.12em] text-white/32 uppercase">
-            Source operations
+            {t("sourceOperations")}
           </p>
         </div>
         <button
           type="button"
-          aria-label="刷新信源状态"
+          aria-label={t("refreshSourceStatus")}
           className="grid size-9 place-items-center rounded-[13px] border border-white/10 bg-white/[0.05] text-white/58 disabled:opacity-40"
           disabled={loading}
           onClick={() => void loadSources()}
-          title="刷新"
+          title={t("refresh")}
         >
           <RefreshCw
             aria-hidden="true"
@@ -178,9 +185,9 @@ export function SourceAdmin() {
       </header>
 
       <section className="mt-3 grid grid-cols-3 gap-2">
-        <Summary label="全部来源" value={sources.length} />
-        <Summary label="当前启用" value={enabledCount} />
-        <Summary label="RSS 来源" value={collectableCount} />
+        <Summary label={t("allSources")} value={sources.length} />
+        <Summary label={t("enabledSources")} value={enabledCount} />
+        <Summary label={t("rssSources")} value={collectableCount} />
       </section>
 
       {error && (
@@ -228,10 +235,12 @@ export function SourceAdmin() {
                           ),
                         )}
                       >
-                        {STATUS_LABELS[
-                          status?.validation_status ||
-                            source.last_validation_status
-                        ] || "未知"}
+                        {t(
+                          STATUS_MESSAGE_KEYS[
+                            status?.validation_status ||
+                              source.last_validation_status
+                          ] || "unknown",
+                        )}
                       </span>
                     </div>
                     <p className="mt-1 text-[9px] text-white/32">
@@ -239,10 +248,13 @@ export function SourceAdmin() {
                       {source.language}
                     </p>
                     <p className="mt-1 text-[9px] text-white/26">
-                      最近采集：
-                      {formatDateTime(
-                        status?.last_collected_at || source.last_collected_at,
-                      )}
+                      {t("latestCollection", {
+                        time: formatDateTime(
+                          status?.last_collected_at || source.last_collected_at,
+                          language,
+                          t("neverCollected"),
+                        ),
+                      })}
                     </p>
                   </div>
                 </div>
@@ -261,7 +273,7 @@ export function SourceAdmin() {
                     onClick={() => void runAction(source.id, "collect")}
                   >
                     <Play aria-hidden="true" className="size-3" />
-                    {busy ? "处理中" : "手动采集"}
+                    {busy ? t("processing") : t("collectNow")}
                   </button>
                   <button
                     type="button"
@@ -279,7 +291,7 @@ export function SourceAdmin() {
                     ) : (
                       <Pause aria-hidden="true" className="size-3" />
                     )}
-                    {source.paused ? "恢复" : "暂停"}
+                    {source.paused ? t("resume") : t("pause")}
                   </button>
                 </div>
               </article>
@@ -338,11 +350,15 @@ function statusColor(status: string): string {
   return "border-white/9 bg-white/[0.04] text-white/35";
 }
 
-function formatDateTime(value?: string | null): string {
+function formatDateTime(
+  value: string | null | undefined,
+  language: "zh" | "en",
+  emptyLabel: string,
+): string {
   if (!value) {
-    return "尚未采集";
+    return emptyLabel;
   }
-  return new Intl.DateTimeFormat("zh-CN", {
+  return new Intl.DateTimeFormat(language === "en" ? "en-US" : "zh-CN", {
     month: "2-digit",
     day: "2-digit",
     hour: "2-digit",

@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Network } from "lucide-react";
 
 import { getCategoryVisual } from "@/data/category-config";
+import { useLanguage } from "@/i18n/language-provider";
 import type { NewsCategory } from "@/types/news";
 
 interface EventVisualProps {
@@ -10,6 +11,7 @@ interface EventVisualProps {
 }
 
 export function EventVisual({ category }: EventVisualProps) {
+  const { t } = useLanguage();
   const visual = getCategoryVisual(category);
   const Icon = visual.icon;
 
@@ -30,7 +32,7 @@ export function EventVisual({ category }: EventVisualProps) {
       <Icon className="size-5 text-white/82" strokeWidth={1.5} />
       <span className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-center gap-1 text-[8px] font-medium text-white/72">
         <Network className="size-2.5" />
-        事件
+        {t("event")}
       </span>
     </div>
   );
