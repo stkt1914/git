@@ -8,7 +8,7 @@ interface SourceStackProps {
   sourceCount: number;
 }
 
-const AVATAR_COLORS = ["#205b55", "#70502c", "#3c5270", "#70434a", "#586533"];
+const AVATAR_COLORS = ["#047e80", "#a65c34", "#365cac", "#a0486a", "#6452a4"];
 
 export function SourceStack({ sources, sourceCount }: SourceStackProps) {
   const { language, t } = useLanguage();
@@ -22,11 +22,11 @@ export function SourceStack({ sources, sourceCount }: SourceStackProps) {
 
   return (
     <div className="flex min-w-0 items-center gap-2" title={sourceNames}>
-      <div className="flex -space-x-1.5">
+      <div className="flex shrink-0 -space-x-1.5">
         {visibleSources.map((source, index) => (
           <span
             key={source.id}
-            className="grid size-5 place-items-center rounded-full border border-[#10211d] text-[9px] font-semibold text-white/90"
+            className="grid size-6 place-items-center rounded-full border border-[#132137] text-[9px] font-semibold text-white/90"
             style={{
               backgroundColor:
                 AVATAR_COLORS[
@@ -36,11 +36,11 @@ export function SourceStack({ sources, sourceCount }: SourceStackProps) {
             }}
             title={`${source.name} · ${source.region}`}
           >
-            {source.shortName}
+            {Array.from(source.shortName).slice(0, 2).join("")}
           </span>
         ))}
       </div>
-      <span className="text-[10px] leading-4 font-medium text-white/58">
+      <span className="text-xs leading-4 font-medium text-slate-300">
         {sources.length > 0
           ? language === "en"
             ? `${sources[0].name}${

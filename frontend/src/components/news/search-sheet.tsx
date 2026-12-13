@@ -79,7 +79,7 @@ export function SearchSheet({
     <div
       aria-label={t("searchDialogLabel")}
       aria-modal="true"
-      className="animate-overlay-in fixed inset-0 z-50 bg-[#020a08]/62 p-3 pt-[max(4.5rem,calc(env(safe-area-inset-top)+1rem))] backdrop-blur-md sm:p-6 sm:pt-20"
+      className="animate-overlay-in fixed inset-0 z-50 bg-[#030c1c]/70 p-3 pt-[max(4.5rem,calc(env(safe-area-inset-top)+1rem))] backdrop-blur-md sm:p-6 sm:pt-20"
       data-testid="search-sheet"
       role="dialog"
     >
@@ -100,7 +100,7 @@ export function SearchSheet({
           <input
             ref={inputRef}
             type="search"
-            className="h-12 min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/28"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/60"
             placeholder={t("searchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -108,7 +108,7 @@ export function SearchSheet({
           <button
             type="button"
             aria-label={t("closeSearch")}
-            className="grid size-8 shrink-0 place-items-center rounded-[11px] text-white/42 transition hover:bg-white/8 hover:text-white"
+            className="grid size-10 shrink-0 place-items-center rounded-[11px] text-white/42 transition hover:bg-white/8 hover:text-white"
             onClick={onClose}
             title={t("close")}
           >
@@ -117,20 +117,20 @@ export function SearchSheet({
         </div>
 
         <div className="flex scrollbar-none items-center gap-2 overflow-x-auto px-1 py-3">
-          <span className="shrink-0 text-[10px] text-white/28">
+          <span className="shrink-0 text-xs text-white/60">
             {t("suggested")}
           </span>
           {getSuggestedKeywords(language).map((keyword) => (
             <button
               key={keyword}
               type="button"
-              className="shrink-0 rounded-full border border-white/8 bg-white/[0.04] px-2.5 py-1.5 text-[10px] text-white/48 transition hover:bg-white/9 hover:text-white/76"
+              className="shrink-0 rounded-full border border-white/8 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white/75 transition hover:bg-white/9 hover:text-white/76"
               onClick={() => setQuery(keyword)}
             >
               {keyword}
             </button>
           ))}
-          <span className="ml-auto shrink-0 text-[10px] text-white/24 tabular-nums">
+          <span className="ml-auto shrink-0 text-xs text-white/60 tabular-nums">
             {t("eventsCount", { count: filteredEvents.length })}
           </span>
         </div>
@@ -161,7 +161,7 @@ export function SearchSheet({
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="mb-1 flex items-center gap-1.5 text-[9px]">
+                      <span className="mb-1 flex items-center gap-1.5 text-[11px]">
                         <span style={{ color: visual.accent }}>
                           {getCategoryLabel(event.category, language)}
                         </span>
@@ -172,14 +172,14 @@ export function SearchSheet({
                               ? t("snapshot")
                               : t("api")}
                         </span>
-                        <span className="text-white/24">
+                        <span className="text-white/60">
                           {formatEventTime(event.publishedAt, language)}
                         </span>
                       </span>
-                      <span className="line-clamp-1 text-[13px] font-medium text-white/78 group-hover:text-white">
+                      <span className="line-clamp-2 text-sm font-medium text-white/78 group-hover:text-white">
                         {event.title}
                       </span>
-                      <span className="mt-1 block truncate text-[9px] text-white/30">
+                      <span className="mt-1 block truncate text-[11px] text-white/60">
                         {event.sources.length > 0
                           ? event.sources
                               .map((source) => source.name)
@@ -201,7 +201,7 @@ export function SearchSheet({
                 <p className="text-sm font-medium text-white/64">
                   {t("noResults")}
                 </p>
-                <p className="mt-1 text-xs text-white/30">
+                <p className="mt-1 text-xs text-white/60">
                   {t("noResultsHint")}
                 </p>
               </div>

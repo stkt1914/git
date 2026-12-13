@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Radio } from "lucide-react";
+import { Radio, X } from "lucide-react";
 
 import { useFollowedEvents } from "@/hooks/use-followed-events";
 import { useLanguage } from "@/i18n/language-provider";
@@ -19,6 +19,7 @@ import { TopBar } from "./top-bar";
 
 export function NewsDashboard() {
   const { language, t } = useLanguage();
+  const dashboard = useRef<HTMLDivElement>(null);
   const [feed, setFeed] = useState<FeedState>(() => createDemoFeedState());
   const [activeTab, setActiveTab] = useState<FeedTab>("recommended");
   const [selectedCategory, setSelectedCategory] =
@@ -74,6 +75,7 @@ export function NewsDashboard() {
   }
 
   function handleTabChange(tab: FeedTab) {
+    dashboard.current?.parentElement?.scrollTo(0, 0);
     if (tab === "recommended") {
       setActiveTab("recommended");
       setCategoryOpen(activeTab === "recommended" ? !categoryOpen : true);
@@ -85,23 +87,15 @@ export function NewsDashboard() {
   }
 
   function handleCategorySelect(category: NewsCategoryFilter) {
+    dashboard.current?.parentElement?.scrollTo(0, 0);
     setSelectedCategory(category);
     setCategoryOpen(false);
   }
 
   const heading = activeTab === "following" ? t("myFollowing") : t("todayHot");
-  const kicker =
-    activeTab === "following"
-      ? t("watchlistKicker")
-      : `${t("dailySignal")} / ${
-          selectedCategory === "全部"
-            ? t("allTypesShort")
-            : getCategoryLabel(selectedCategory, language)
-        }`;
-
   return (
-    <div className="min-h-full">
-      <div className="sticky top-0 z-40 px-2.5 pt-[max(0.65rem,env(safe-area-inset-top))]">
+    <div className="min-h-full" ref={dashboard}>
+      <div className="sticky top-0 z-40 bg-[#091932]/80 px-3.5 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2 backdrop-blur-xl">
         <div className="mx-auto w-full max-w-[376px]">
           <TopBar
             activeTab={activeTab}
@@ -117,43 +111,52 @@ export function NewsDashboard() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[376px] px-2.5 pt-1.5 pb-10">
+      <main className="mx-auto w-full max-w-[420px] px-3.5 pb-10">
         <div>
           <section aria-labelledby="feed-heading">
-            <div className="flex items-start justify-between gap-3 px-1 pt-2 pb-3">
-              <div>
-                <p className="text-[9px] font-medium tracking-[0.18em] text-white/30 uppercase">
-                  {kicker} ·{" "}
+            <div className="briefing relative isolate flex min-h-28 flex-col justify-center gap-2 px-1 py-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1
+                  id="feed-heading"
+                  className="text-[26px] leading-tight font-bold"
+                  data-testid="feed-heading"
+                >
+                  {heading}
+                </h1>
+                {activeTab === "recommended" && selectedCategory !== "全部" && (
+                  <button
+                    type="button"
+                    onClick={() => handleCategorySelect("全部")}
+                    className="flex items-center gap-1 rounded-full bg-sky-950 px-3 py-2 text-xs text-sky-200"
+                    aria-label={t("allTypes")}
+                  >
+                    {getCategoryLabel(selectedCategory, language)}
+                    <X className="size-3.5" />
+                  </button>
+                )}
+              </div>
+              <div
+                data-testid="data-mode-label"
+                className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300"
+              >
+                <span className="sr-only">
+                  {feed.mode === "demo"
+                    ? t("demoSampleDay")
+                    : feed.mode === "snapshot"
+                      ? t("collectionSnapshot")
+                      : t("latestUpdate")}
+                </span>
+                <span>{dateLabel}</span>
+                <span aria-hidden>·</span>
+                <span>{t("eventsCount", { count: visibleEvents.length })}</span>
+                <span className="flex items-center gap-1.5 text-sky-200">
+                  <Radio className="size-3.5" />
                   {feed.mode === "demo"
                     ? t("demoDataNonRealtime")
                     : feed.mode === "snapshot"
                       ? t("snapshotNonRealtime")
                       : t("apiData")}
-                </p>
-                <h1
-                  id="feed-heading"
-                  className="mt-1 text-[26px] font-semibold tracking-normal text-white/94"
-                  data-testid="feed-heading"
-                >
-                  {heading}
-                </h1>
-              </div>
-              <div
-                className="shrink-0 pb-0.5 text-right"
-                data-testid="data-mode-label"
-              >
-                <p className="text-[10px] text-white/40">
-                  {feed.mode === "demo"
-                    ? t("demoSampleDay")
-                    : feed.mode === "snapshot"
-                      ? t("collectionSnapshot")
-                      : t("latestUpdate")}{" "}
-                  · {dateLabel}
-                </p>
-                <p className="mt-1 flex items-center justify-end gap-1.5 text-[10px] text-white/28">
-                  <Radio aria-hidden="true" className="size-3" />
-                  {t("eventsCount", { count: visibleEvents.length })}
-                </p>
+                </span>
               </div>
             </div>
 

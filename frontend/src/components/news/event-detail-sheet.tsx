@@ -57,9 +57,10 @@ export function EventDetailSheet({
 
       <article
         className="event-detail-scroll liquid-panel animate-sheet-in relative h-full max-h-full w-full rounded-[28px] p-5 pb-8 shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:ml-auto sm:w-[480px] sm:p-6 sm:pb-9"
+        key={event.id}
         data-testid="event-detail-scroll"
       >
-        <div className="mb-5 flex items-center justify-between">
+        <div className="sticky -top-5 z-10 -mx-5 -mt-5 mb-3 flex items-center justify-between border-b border-white/10 bg-[#101e33]/95 px-4 py-2 backdrop-blur-xl sm:-top-6">
           <div className="flex items-center gap-2">
             <span
               className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold"
@@ -79,7 +80,7 @@ export function EventDetailSheet({
           <button
             type="button"
             aria-label={t("closeEventDetail")}
-            className="grid size-9 place-items-center rounded-[13px] border border-white/8 bg-white/[0.04] text-white/48 transition hover:bg-white/10 hover:text-white"
+            className="grid size-11 place-items-center rounded-full border border-white/8 bg-white/[0.04] text-white/70 transition hover:bg-white/10 hover:text-white"
             onClick={onClose}
             title={t("close")}
           >
@@ -90,7 +91,7 @@ export function EventDetailSheet({
         <h2 className="text-[25px] leading-[1.36] font-semibold text-white/94">
           {event.title}
         </h2>
-        <p className="mt-3 text-[13px] leading-6 text-white/48">
+        <p className="mt-3 text-[15px] leading-7 text-slate-300">
           {event.summary}
         </p>
 
@@ -105,7 +106,7 @@ export function EventDetailSheet({
           <h3 className="text-sm font-semibold text-white/78">
             {t("eventRelations")}
           </h3>
-          <span className="ml-auto text-[10px] text-white/28">
+          <span className="ml-auto text-[10px] text-white/60">
             {t("updated", {
               time: formatEventTime(event.updatedAt, language),
             })}
@@ -154,7 +155,7 @@ export function EventDetailSheet({
           <h3 className="text-sm font-semibold text-white/78">
             {t("sourceTrace")}
           </h3>
-          <span className="ml-auto text-[10px] text-white/28">
+          <span className="ml-auto text-[10px] text-white/60">
             {t("sourceCount", { count: event.sourceCount })}
           </span>
         </div>
@@ -179,7 +180,7 @@ export function EventDetailSheet({
           <h3 className="text-sm font-semibold text-white/78">
             {t("relatedEvents")}
           </h3>
-          <span className="ml-auto text-[10px] text-white/28">
+          <span className="ml-auto text-[10px] text-white/60">
             {formatLanguageList(event.languages, language)}
           </span>
         </div>
@@ -228,7 +229,7 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
         <p className="truncate text-xs font-medium text-white/68">
           {source.name}
         </p>
-        <p className="mt-0.5 text-[9px] text-white/28">
+        <p className="mt-0.5 text-[9px] text-white/60">
           {source.region} · {source.language}
         </p>
       </div>
@@ -268,7 +269,7 @@ function DetailMetric({ value, label }: { value: number; label: string }) {
       <p className="text-lg font-semibold text-white/88 tabular-nums">
         {value}
       </p>
-      <p className="mt-0.5 text-[9px] tracking-[0.08em] text-white/28">
+      <p className="mt-0.5 text-[9px] tracking-[0.08em] text-white/60">
         {label}
       </p>
     </div>
