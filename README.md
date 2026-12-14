@@ -170,14 +170,18 @@ pnpm preview
 
 ## Poteto 预览部署
 
-当前可用于手机验收的 HTTPS 地址为：
+当前可用于手机验收的 HTTPS 地址为（最新版 UI 的临时只读静态预览）：
 
-<https://preview-2b71ecf4f0970877a0b48f7e.poteto.best>
+<https://preview-3fca7d57eb60b84b55691bfa.poteto.best>
+
+手机可直接扫描：
+
+[![智览时政手机预览二维码](./docs/preview-qr.png)](https://preview-3fca7d57eb60b84b55691bfa.poteto.best)
 
 该地址是由 `data/zhilan.db` 中 24 条真实采集新闻导出的**只读预览快照**，
-不是实时新闻服务。页面会明确显示“预览快照 · 非实时”；快照不会因后端采集
-自动更新，重新发布静态预览后才会刷新。推荐、关注、分类、搜索、详情滚动和
-原文跳转均可在此地址验收。
+不是实时新闻服务，也不是部署到用户购买的云服务器上的正式环境。页面会明确
+显示“预览快照 · 非实时”；快照不会因后端采集自动更新，重新发布静态预览后
+才会刷新。推荐、关注、分类、搜索、详情滚动和原文跳转均可在此地址验收。
 
 仓库同时保留 `Dockerfile` 和 `deploy/start.sh` 的单容器部署方案，用于后续
 连接 FastAPI、SQLite 和实时采集接口。当前 Poteto 账号的 Docker 预览存储配额

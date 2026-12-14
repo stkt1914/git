@@ -96,7 +96,7 @@ button:disabled {
   background: linear-gradient(165deg, #102d50, #081526 36%, #060c18 75%);
 }
 
-.mobile-app-shell::before {
+.mobile-app-shell:not(.press)::before {
   position: fixed;
   z-index: 0;
   inset: 0;
@@ -148,45 +148,6 @@ button:disabled {
   pointer-events: none;
 }
 
-.news-card {
-  background: linear-gradient(115deg, #192b43df, #101c30ed 80%);
-  border-color: #a0cfff29;
-  box-shadow:
-    inset 0 1px #ffffff09,
-    0 6px 20px #0002;
-  overflow-wrap: anywhere;
-  isolation: isolate;
-  transition:
-    transform 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.briefing::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  right: -13px;
-  bottom: -68px;
-  width: 195px;
-  height: 179px;
-  background: url("/asia.png") no-repeat center / contain;
-  mask-image: linear-gradient(to right, transparent, black 55%);
-  opacity: 0.85;
-  z-index: -1;
-}
-
-.briefing {
-  text-shadow: 0 1px 4px #031328;
-}
-
-@media (max-width: 360px) {
-  .briefing::before {
-    opacity: 0.55;
-    mask-image: linear-gradient(to right, transparent 24%, black 85%);
-  }
-}
-
 .mobile-app-shell button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -195,19 +156,6 @@ button:disabled {
 .mobile-app-shell button:focus-visible {
   outline: 2px solid #65dcff;
   outline-offset: -2px;
-}
-
-.news-card:hover {
-  border-color: color-mix(in srgb, var(--card-accent) 28%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 18px 48px rgba(0, 0, 0, 0.2),
-    0 0 34px color-mix(in srgb, var(--card-soft) 52%, transparent);
-  transform: translateY(-1px);
-}
-
-.news-card:active {
-  transform: scale(0.995);
 }
 
 .scrollbar-none {
@@ -296,5 +244,244 @@ button:disabled {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.press {
+  --ink: #21221f;
+  --paper: #fbf9f3;
+  --red: #bb3220;
+  --serif: Georgia, "Songti SC", "STSong", "SimSun", serif;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+}
+.press ::selection {
+  background: #ffdfc6;
+  color: var(--ink);
+}
+.press button:focus-visible {
+  outline-color: var(--red);
+}
+.page-width,
+.masthead {
+  width: min(90%, 450px);
+  margin: auto;
+}
+.masthead {
+  padding-top: max(18px, env(safe-area-inset-top));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 900 27px/1.2 var(--serif);
+  letter-spacing: -0.03em;
+  padding-bottom: 13px;
+  border-bottom: 3px solid;
+}
+.brand svg,
+.byline strong {
+  color: var(--red);
+}
+.brand small {
+  font: 800 9px/1.1 Arial;
+  letter-spacing: 0.08em;
+}
+.brand time {
+  margin-left: auto;
+  font: 600 13px Arial;
+  letter-spacing: 0;
+}
+.navigation {
+  background: var(--paper);
+}
+.navigation header {
+  border-bottom: 1px solid #b6b4ab;
+}
+.tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tool:first-child {
+  margin-left: -10px;
+}
+.tool:last-child {
+  justify-self: end;
+  margin-left: 0;
+}
+.feed-tabs button {
+  white-space: nowrap;
+  font-weight: 700;
+  padding-inline: 16px;
+}
+.feed-tabs button[aria-pressed="true"] {
+  color: var(--red);
+}
+.briefing,
+.issue-info,
+.byline,
+.story footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.briefing {
+  justify-content: space-between;
+  gap: 5px;
+  padding: 15px 0 12px;
+}
+.briefing h1 {
+  font: 800 18px/1.3 var(--serif);
+  border-left: 4px solid var(--red);
+  padding-left: 8px;
+}
+.issue-info,
+.byline,
+.story footer {
+  font-size: 12px;
+  color: #66655f;
+  gap: 9px;
+}
+.issue-info {
+  font-size: 11px;
+}
+.issue-info span:last-child:not(:only-child),
+.story footer span + span {
+  border-left: 1px solid #c1bdb2;
+  line-height: 1;
+  padding-left: 9px;
+}
+.story {
+  position: relative;
+  border-bottom: 1px solid #c7c3b8;
+  overflow-wrap: anywhere;
+}
+.story-art {
+  width: 100%;
+  display: block;
+  isolation: isolate;
+}
+.byline {
+  margin: 14px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.byline strong {
+  font-size: 13px;
+}
+.byline time::after {
+  content: "·";
+  margin-left: 8px;
+}
+.story h2,
+.press .event-detail-scroll h2 {
+  font: 900 clamp(21px, 6.35vw, 28px)/1.4 var(--serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.story h2 button {
+  font: inherit;
+  letter-spacing: inherit;
+  display: block;
+  text-wrap: balance;
+}
+.story h2 button:active {
+  color: var(--red);
+}
+.story p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #595953;
+  margin-top: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story footer {
+  margin: 2px 0 4px;
+}
+.story footer button {
+  justify-items: end;
+}
+.story:first-child {
+  border-bottom: 2px solid;
+}
+.story:not(:first-child) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  gap: 15px;
+  padding-top: 17px;
+}
+.story:not(:first-child) .story-art {
+  grid-column: 2;
+  grid-row: 1;
+  aspect-ratio: 1.08;
+}
+.story:not(:first-child) .story-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+.story:not(:first-child) .byline {
+  margin-top: 0;
+}
+.story:not(:first-child) h2 {
+  font-size: clamp(17px, 4.7vw, 21px);
+}
+.story:not(:first-child) footer {
+  font-size: 11px;
+  gap: 6px;
+}
+.paper-panel {
+  background: var(--paper);
+  color: var(--ink);
+}
+.press .animate-overlay-in {
+  animation: none;
+  background: #1d1c1985;
+  backdrop-filter: blur(4px);
+}
+.press .animate-sheet-in {
+  animation: paper-rise 180ms ease-out;
+  box-shadow: 0 10px 40px #20170930;
+}
+.press .event-detail-scroll {
+  border-radius: 14px 14px 0 0;
+}
+.press .event-detail-scroll h3 {
+  font-size: 17px;
+  font-family: var(--serif);
+}
+.press .event-detail-scroll li p:first-of-type {
+  font-size: 14px;
+}
+.press .event-detail-scroll li span.absolute {
+  background: #c5bfb2;
+}
+.press .event-detail-scroll li span.relative {
+  border-color: var(--paper);
+}
+@media (max-width: 360px) {
+  .feed-tabs button {
+    padding-inline: 9px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .story:not(:first-child) {
+    gap: 10px;
+  }
+  .story footer {
+    gap: 4px;
+  }
+}
+
+@keyframes paper-rise {
+  from {
+    transform: translateY(14px);
   }
 }

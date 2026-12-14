@@ -214,20 +214,22 @@ flowchart LR
 地址，不依赖手机端直连后端端口。
 
 当前手机验收地址
-<https://preview-2b71ecf4f0970877a0b48f7e.poteto.best> 使用静态导出方案：
+<https://preview-3fca7d57eb60b84b55691bfa.poteto.best> 是最新 UI 的临时只读
+静态预览，使用静态导出方案：
 构建时从 `data/zhilan.db` 生成 `frontend/public/data/news.json`，前端在
 `NEXT_PUBLIC_STATIC_PREVIEW=true` 且 API 不可用时读取该快照。快照包含 24 条
 真实采集新闻，但它是只读数据，不会自动更新，界面必须持续标注“预览快照 ·
-非实时”。静态预览不包含运行中的 FastAPI 写入能力。
+非实时”。静态预览不包含运行中的 FastAPI 写入能力，也不是部署到用户购买的
+云服务器上的正式环境；正式部署仍需目标服务器和持久化配置。
 
 静态制品由 `frontend/poteto.static.json` 指定输出目录，发布流程为
 `pnpm --dir frontend build:static` → `poteto build` → `poteto deploy --prebuilt`。
 `.next-static/` 和 `.poteto/` 都是构建产物，不进入 Git。
 
-Poteto 预览当前没有持久卷授权，启动脚本使用 `/tmp/zhilan.db` 作为临时数据库；
-根文件系统保持只读，种子数据库从 `/app/seed/zhilan.db` 复制。预览重启、重新
-部署或容器替换后，临时采集数据会丢失。正式部署需要单独申请持久卷、数据库备份、
-访问控制，并在部署网络中重新执行信源验证。
+当前静态预览不接受写入，也不启动 SQLite 运行时。仓库中的单容器备选方案没有
+持久卷授权，启动脚本会使用 `/tmp/zhilan.db` 作为临时数据库；该方案本次未用于
+静态地址，且容器重启、重新部署或替换后临时数据会丢失。正式部署需要单独申请
+持久卷、数据库备份、访问控制，并在部署网络中重新执行信源验证。
 
 ## 8. 推荐演进顺序
 

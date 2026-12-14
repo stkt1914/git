@@ -31,13 +31,13 @@ export function CategoryPanel({
       data-testid="category-panel"
     >
       <div className="min-h-0 overflow-hidden">
-        <div className="liquid-panel mt-2 rounded-[22px] p-3.5">
+        <div className="paper-panel mt-2 rounded-[22px] p-3.5">
           <div className="mb-2.5 flex items-center justify-between px-0.5">
-            <div className="flex items-center gap-2 text-xs font-medium text-white/64">
+            <div className="flex items-center gap-2 text-xs font-medium text-stone-600">
               <Layers3 aria-hidden="true" className="size-3.5" />
               {t("allTypes")}
             </div>
-            <span className="text-[10px] tracking-[0.16em] text-white/32 uppercase">
+            <span className="text-[10px] tracking-[0.16em] text-stone-600 uppercase">
               {t("categoriesCount")}
             </span>
           </div>
@@ -54,8 +54,8 @@ export function CategoryPanel({
                   className={cn(
                     "flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition",
                     active
-                      ? "border-white/22 bg-white/14 text-white"
-                      : "border-white/8 bg-white/[0.045] text-white/56 hover:bg-white/9 hover:text-white/82",
+                      ? "border-red-800 bg-red-50 text-red-800"
+                      : "border-stone-300 bg-stone-100 text-stone-600 hover:bg-stone-200 hover:text-stone-900",
                   )}
                   data-testid={`category-${category}`}
                   onClick={() => onSelect(category)}

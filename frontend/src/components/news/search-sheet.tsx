@@ -91,16 +91,16 @@ export function SearchSheet({
         tabIndex={-1}
       />
 
-      <div className="liquid-panel animate-sheet-in relative mx-auto flex max-h-[min(72vh,620px)] w-full max-w-2xl flex-col rounded-[28px] p-3 shadow-[0_30px_90px_rgba(0,0,0,0.4)]">
-        <div className="flex items-center gap-2.5 rounded-[18px] border border-white/10 bg-black/20 px-3">
+      <div className="paper-panel animate-sheet-in relative mx-auto flex max-h-[min(72vh,620px)] w-full max-w-2xl flex-col rounded-xl p-3 shadow-[0_30px_90px_rgba(0,0,0,0.4)]">
+        <div className="flex items-center gap-2.5 rounded-[18px] border border-stone-300 bg-stone-100 px-3">
           <Search
             aria-hidden="true"
-            className="size-[18px] shrink-0 text-white/38"
+            className="size-[18px] shrink-0 text-stone-600"
           />
           <input
             ref={inputRef}
             type="search"
-            className="h-12 min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/60"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base text-stone-900 outline-none placeholder:text-stone-600"
             placeholder={t("searchPlaceholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -108,7 +108,7 @@ export function SearchSheet({
           <button
             type="button"
             aria-label={t("closeSearch")}
-            className="grid size-10 shrink-0 place-items-center rounded-[11px] text-white/42 transition hover:bg-white/8 hover:text-white"
+            className="grid size-10 shrink-0 place-items-center rounded-[11px] text-stone-600 transition hover:bg-stone-200 hover:text-stone-900"
             onClick={onClose}
             title={t("close")}
           >
@@ -117,20 +117,20 @@ export function SearchSheet({
         </div>
 
         <div className="flex scrollbar-none items-center gap-2 overflow-x-auto px-1 py-3">
-          <span className="shrink-0 text-xs text-white/60">
+          <span className="shrink-0 text-xs text-stone-600">
             {t("suggested")}
           </span>
           {getSuggestedKeywords(language).map((keyword) => (
             <button
               key={keyword}
               type="button"
-              className="shrink-0 rounded-full border border-white/8 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white/75 transition hover:bg-white/9 hover:text-white/76"
+              className="shrink-0 rounded-full border border-stone-300 bg-stone-100 px-2.5 py-1.5 text-xs text-stone-900 transition hover:bg-stone-200 hover:text-stone-900"
               onClick={() => setQuery(keyword)}
             >
               {keyword}
             </button>
           ))}
-          <span className="ml-auto shrink-0 text-xs text-white/60 tabular-nums">
+          <span className="ml-auto shrink-0 text-xs text-stone-600 tabular-nums">
             {t("eventsCount", { count: filteredEvents.length })}
           </span>
         </div>
@@ -145,13 +145,13 @@ export function SearchSheet({
                   <button
                     key={event.id}
                     type="button"
-                    className="group flex w-full items-center gap-3 rounded-[17px] border border-transparent px-2.5 py-2.5 text-left transition hover:border-white/9 hover:bg-white/[0.055]"
+                    className="group flex w-full items-center gap-3 rounded-[17px] border border-transparent px-2.5 py-2.5 text-left transition hover:border-stone-300 hover:bg-stone-200"
                     data-testid="search-result"
                     onClick={() => handleSelect(event.id)}
                   >
                     <span
                       aria-hidden="true"
-                      className="grid size-9 shrink-0 place-items-center rounded-[13px] border border-white/10"
+                      className="grid size-9 shrink-0 place-items-center rounded-[13px] border border-stone-300"
                       style={{ backgroundColor: visual.soft }}
                     >
                       <visual.icon
@@ -165,21 +165,21 @@ export function SearchSheet({
                         <span style={{ color: visual.accent }}>
                           {getCategoryLabel(event.category, language)}
                         </span>
-                        <span className="rounded-full border border-amber-200/14 bg-amber-200/7 px-1.5 py-0.5 text-amber-100/60">
+                        <span className="rounded-full border border-stone-300 bg-stone-100 px-1.5 py-0.5 text-red-800">
                           {event.isDemo
                             ? t("demo")
                             : mode === "snapshot"
                               ? t("snapshot")
                               : t("api")}
                         </span>
-                        <span className="text-white/60">
+                        <span className="text-stone-600">
                           {formatEventTime(event.publishedAt, language)}
                         </span>
                       </span>
-                      <span className="line-clamp-2 text-sm font-medium text-white/78 group-hover:text-white">
+                      <span className="line-clamp-2 text-sm font-medium text-stone-900 group-hover:text-stone-900">
                         {event.title}
                       </span>
-                      <span className="mt-1 block truncate text-[11px] text-white/60">
+                      <span className="mt-1 block truncate text-[11px] text-stone-600">
                         {event.sources.length > 0
                           ? event.sources
                               .map((source) => source.name)
@@ -189,7 +189,7 @@ export function SearchSheet({
                     </span>
                     <ChevronRight
                       aria-hidden="true"
-                      className="size-4 shrink-0 text-white/20 transition group-hover:translate-x-0.5 group-hover:text-white/44"
+                      className="size-4 shrink-0 text-stone-600 transition group-hover:translate-x-0.5 group-hover:text-stone-600"
                     />
                   </button>
                 );
@@ -198,10 +198,10 @@ export function SearchSheet({
           ) : (
             <div className="grid min-h-40 place-items-center px-6 text-center">
               <div>
-                <p className="text-sm font-medium text-white/64">
+                <p className="text-sm font-medium text-stone-600">
                   {t("noResults")}
                 </p>
-                <p className="mt-1 text-xs text-white/60">
+                <p className="mt-1 text-xs text-stone-600">
                   {t("noResultsHint")}
                 </p>
               </div>

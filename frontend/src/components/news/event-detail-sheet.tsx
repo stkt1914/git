@@ -56,11 +56,11 @@ export function EventDetailSheet({
       />
 
       <article
-        className="event-detail-scroll liquid-panel animate-sheet-in relative h-full max-h-full w-full rounded-[28px] p-5 pb-8 shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:ml-auto sm:w-[480px] sm:p-6 sm:pb-9"
+        className="event-detail-scroll paper-panel animate-sheet-in relative h-full max-h-full w-full rounded-xl p-5 pb-8 shadow-[0_30px_100px_rgba(0,0,0,0.5)] sm:ml-auto sm:w-[480px] sm:p-6 sm:pb-9"
         key={event.id}
         data-testid="event-detail-scroll"
       >
-        <div className="sticky -top-5 z-10 -mx-5 -mt-5 mb-3 flex items-center justify-between border-b border-white/10 bg-[#101e33]/95 px-4 py-2 backdrop-blur-xl sm:-top-6">
+        <div className="sticky -top-5 z-10 -mx-5 -mt-5 mb-3 flex items-center justify-between border-b border-stone-300 bg-[#faf8f2] px-4 py-2 backdrop-blur-xl sm:-top-6">
           <div className="flex items-center gap-2">
             <span
               className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold"
@@ -73,14 +73,14 @@ export function EventDetailSheet({
               <visual.icon className="size-3" strokeWidth={1.8} />
               {getCategoryLabel(event.category, language)}
             </span>
-            <span className="rounded-full border border-amber-200/16 bg-amber-200/8 px-2.5 py-1 text-[10px] text-amber-100/70">
+            <span className="rounded-full border border-stone-300 bg-stone-100 px-2.5 py-1 text-[10px] text-red-800">
               {event.isDemo ? t("demoEvent") : t("backendEvent")}
             </span>
           </div>
           <button
             type="button"
             aria-label={t("closeEventDetail")}
-            className="grid size-11 place-items-center rounded-full border border-white/8 bg-white/[0.04] text-white/70 transition hover:bg-white/10 hover:text-white"
+            className="grid size-11 place-items-center rounded-full border border-stone-300 bg-stone-100 text-stone-900 transition hover:bg-stone-200 hover:text-stone-900"
             onClick={onClose}
             title={t("close")}
           >
@@ -88,25 +88,25 @@ export function EventDetailSheet({
           </button>
         </div>
 
-        <h2 className="text-[25px] leading-[1.36] font-semibold text-white/94">
+        <h2 className="text-[25px] leading-[1.36] font-semibold text-stone-900">
           {event.title}
         </h2>
-        <p className="mt-3 text-[15px] leading-7 text-slate-300">
+        <p className="mt-3 text-[16px] leading-7 text-stone-700">
           {event.summary}
         </p>
 
-        <div className="mt-5 grid grid-cols-3 divide-x divide-white/8 rounded-[18px] border border-white/8 bg-black/12 py-3">
+        <div className="mt-5 grid grid-cols-3 divide-x divide-stone-300 rounded-[18px] border border-stone-300 bg-stone-100 py-3">
           <DetailMetric value={event.sourceCount} label={t("sources")} />
           <DetailMetric value={event.reportCount} label={t("reports")} />
           <DetailMetric value={event.languages.length} label={t("languages")} />
         </div>
 
-        <div className="mt-6 flex items-center gap-2 border-b border-white/8 pb-3">
-          <Network aria-hidden="true" className="size-4 text-emerald-200/70" />
-          <h3 className="text-sm font-semibold text-white/78">
+        <div className="mt-6 flex items-center gap-2 border-b border-stone-300 pb-3">
+          <Network aria-hidden="true" className="size-4 text-red-800" />
+          <h3 className="text-sm font-semibold text-stone-900">
             {t("eventRelations")}
           </h3>
-          <span className="ml-auto text-[10px] text-white/60">
+          <span className="ml-auto text-[10px] text-stone-600">
             {t("updated", {
               time: formatEventTime(event.updatedAt, language),
             })}
@@ -120,7 +120,7 @@ export function EventDetailSheet({
                 {index < event.relationSteps.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-3 bottom-0 left-[5px] w-px bg-white/10"
+                    className="absolute top-3 bottom-0 left-[5px] w-px bg-stone-100"
                   />
                 )}
                 <span
@@ -130,14 +130,14 @@ export function EventDetailSheet({
                 />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-white/30 tabular-nums">
+                    <span className="text-[10px] text-stone-600 tabular-nums">
                       {step.at}
                     </span>
-                    <p className="text-xs font-medium text-white/68">
+                    <p className="text-xs font-medium text-stone-900">
                       {step.title}
                     </p>
                   </div>
-                  <p className="mt-1 text-[11px] leading-5 text-white/36">
+                  <p className="mt-1 text-[13px] leading-6 text-stone-600">
                     {step.detail}
                   </p>
                 </div>
@@ -145,17 +145,17 @@ export function EventDetailSheet({
             ))}
           </ol>
         ) : (
-          <p className="mt-4 rounded-[16px] border border-white/7 bg-white/[0.03] px-3 py-3 text-[11px] leading-5 text-white/36">
+          <p className="mt-4 rounded-md border border-stone-300 bg-stone-100 px-3 py-3 text-[13px] leading-6 text-stone-600">
             {t("backendNoRelations")}
           </p>
         )}
 
-        <div className="mt-6 flex items-center gap-2 border-b border-white/8 pb-3">
-          <Radio aria-hidden="true" className="size-4 text-sky-200/70" />
-          <h3 className="text-sm font-semibold text-white/78">
+        <div className="mt-6 flex items-center gap-2 border-b border-stone-300 pb-3">
+          <Radio aria-hidden="true" className="size-4 text-red-800" />
+          <h3 className="text-sm font-semibold text-stone-900">
             {t("sourceTrace")}
           </h3>
-          <span className="ml-auto text-[10px] text-white/60">
+          <span className="ml-auto text-[10px] text-stone-600">
             {t("sourceCount", { count: event.sourceCount })}
           </span>
         </div>
@@ -165,22 +165,22 @@ export function EventDetailSheet({
             {event.sources.map((source) => (
               <SourceTraceItem key={source.id} source={source} />
             ))}
-            <p className="px-1 pt-1 text-[9px] leading-4 text-white/24">
+            <p className="px-1 pt-1 text-[11px] leading-4 text-stone-600">
               {event.isDemo ? t("demoNoLinks") : t("rssNotice")}
             </p>
           </div>
         ) : (
-          <p className="mt-4 text-[11px] leading-5 text-white/36">
+          <p className="mt-4 text-[13px] leading-6 text-stone-600">
             {t("noSourceDetails")}
           </p>
         )}
 
-        <div className="mt-6 flex items-center gap-2 border-b border-white/8 pb-3">
-          <Languages aria-hidden="true" className="size-4 text-amber-200/70" />
-          <h3 className="text-sm font-semibold text-white/78">
+        <div className="mt-6 flex items-center gap-2 border-b border-stone-300 pb-3">
+          <Languages aria-hidden="true" className="size-4 text-red-800" />
+          <h3 className="text-sm font-semibold text-stone-900">
             {t("relatedEvents")}
           </h3>
-          <span className="ml-auto text-[10px] text-white/60">
+          <span className="ml-auto text-[10px] text-stone-600">
             {formatLanguageList(event.languages, language)}
           </span>
         </div>
@@ -191,25 +191,25 @@ export function EventDetailSheet({
               <button
                 key={relatedEvent.id}
                 type="button"
-                className="flex w-full items-center gap-3 rounded-[16px] border border-white/7 bg-white/[0.025] px-3 py-3 text-left transition hover:bg-white/[0.055]"
+                className="flex w-full items-center gap-3 rounded-md border border-stone-300 bg-stone-100 px-3 py-3 text-left transition hover:bg-stone-200"
                 onClick={() => onSelectEvent(relatedEvent.id)}
               >
                 <SourceStack
                   sources={relatedEvent.sources}
                   sourceCount={relatedEvent.sourceCount}
                 />
-                <span className="min-w-0 flex-1 truncate text-[11px] text-white/56">
+                <span className="min-w-0 flex-1 truncate text-[11px] text-stone-600">
                   {relatedEvent.title}
                 </span>
                 <ChevronRight
                   aria-hidden="true"
-                  className="size-4 shrink-0 text-white/24"
+                  className="size-4 shrink-0 text-stone-600"
                 />
               </button>
             ))}
           </div>
         ) : (
-          <p className="mt-4 text-[11px] leading-5 text-white/36">
+          <p className="mt-4 text-[13px] leading-6 text-stone-600">
             {t("noRelatedEvents")}
           </p>
         )}
@@ -222,14 +222,14 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
   const { t } = useLanguage();
   const content = (
     <>
-      <span className="grid size-8 shrink-0 place-items-center rounded-[11px] border border-white/10 bg-white/[0.055] text-[11px] font-semibold text-white/70">
+      <span className="grid size-8 shrink-0 place-items-center rounded-[11px] border border-stone-300 bg-stone-100 text-[11px] font-semibold text-stone-900">
         {source.shortName}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-white/68">
+        <p className="truncate text-xs font-medium text-stone-900">
           {source.name}
         </p>
-        <p className="mt-0.5 text-[9px] text-white/60">
+        <p className="mt-0.5 text-[11px] text-stone-600">
           {source.region} · {source.language}
         </p>
       </div>
@@ -239,13 +239,13 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
   if (source.originalUrl) {
     return (
       <a
-        className="flex items-center gap-3 rounded-[16px] border border-sky-200/12 bg-sky-200/[0.035] px-3 py-2.5 transition hover:border-sky-200/22 hover:bg-sky-200/[0.065]"
+        className="flex items-center gap-3 rounded-md border border-stone-300 bg-stone-100 px-3 py-2.5 transition hover:border-stone-300 hover:bg-stone-200"
         href={source.originalUrl}
         rel="noreferrer"
         target="_blank"
       >
         {content}
-        <span className="flex shrink-0 items-center gap-1 rounded-full border border-sky-200/14 bg-sky-200/8 px-2 py-1 text-[8px] text-sky-100/65">
+        <span className="flex shrink-0 items-center gap-1 rounded-full border border-stone-300 bg-stone-100 px-2 py-1 text-[10px] text-red-800">
           {t("original")}
           <ExternalLink aria-hidden="true" className="size-2.5" />
         </span>
@@ -254,9 +254,9 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-[16px] border border-white/7 bg-white/[0.025] px-3 py-2.5">
+    <div className="flex items-center gap-3 rounded-md border border-stone-300 bg-stone-100 px-3 py-2.5">
       {content}
-      <span className="shrink-0 rounded-full border border-amber-200/12 bg-amber-200/6 px-2 py-0.5 text-[8px] text-amber-100/50">
+      <span className="shrink-0 rounded-full border border-stone-300 bg-stone-100 px-2 py-0.5 text-[10px] text-red-800">
         {t("demo")}
       </span>
     </div>
@@ -266,10 +266,10 @@ function SourceTraceItem({ source }: { source: NewsSource }) {
 function DetailMetric({ value, label }: { value: number; label: string }) {
   return (
     <div className="px-2 text-center">
-      <p className="text-lg font-semibold text-white/88 tabular-nums">
+      <p className="text-lg font-semibold text-stone-900 tabular-nums">
         {value}
       </p>
-      <p className="mt-0.5 text-[9px] tracking-[0.08em] text-white/60">
+      <p className="mt-0.5 text-[11px] tracking-[0.08em] text-stone-600">
         {label}
       </p>
     </div>

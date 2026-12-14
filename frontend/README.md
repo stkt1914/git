@@ -45,12 +45,13 @@ pnpm preview
 生产预览默认监听 `127.0.0.1:3001`。HTTPS 隧道和二维码应指向该端口；该隧道
 只用于临时验收，正式发布需要稳定的公网部署环境。
 
-当前可分享的手机验收地址：
+当前可分享的手机验收地址（最新版 UI 的临时只读静态预览）：
 
-<https://preview-2b71ecf4f0970877a0b48f7e.poteto.best>
+<https://preview-3fca7d57eb60b84b55691bfa.poteto.best>
 
 该地址使用从 `data/zhilan.db` 导出的 24 条真实新闻只读快照，页面明确标记
-“预览快照 · 非实时”。重新生成静态成品使用：
+“预览快照 · 非实时”。它不是实时数据库，也不是用户云服务器上的正式部署；
+重新生成静态成品使用：
 
 ```powershell
 pnpm --dir frontend build:static

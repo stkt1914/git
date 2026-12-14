@@ -30,15 +30,15 @@ export function NewsFeed({
     const Icon = isFollowing ? Bookmark : ScanSearch;
 
     return (
-      <div className="liquid-panel grid min-h-[220px] place-items-center rounded-[24px] p-8 text-center">
+      <div className="paper-panel grid min-h-[220px] place-items-center rounded-[24px] p-8 text-center">
         <div>
-          <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-white/40">
+          <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-stone-300 bg-stone-100 text-stone-600">
             <Icon aria-hidden="true" className="size-5" />
           </div>
-          <p className="mt-4 text-sm font-medium text-white/76">
+          <p className="mt-4 text-sm font-medium text-stone-900">
             {isFollowing ? t("noFollowingEvents") : t("noCategoryEvents")}
           </p>
-          <p className="mt-1 text-xs leading-6 text-white/38">
+          <p className="mt-1 text-xs leading-6 text-stone-600">
             {isFollowing ? t("noFollowingHint") : t("noCategoryHint")}
           </p>
         </div>
@@ -50,7 +50,7 @@ export function NewsFeed({
     <div
       aria-live="polite"
       className={cn(
-        "flex flex-col gap-2.5",
+        "flex flex-col",
         tab === "following" && selectedCategory !== "全部" && "opacity-100",
       )}
     >

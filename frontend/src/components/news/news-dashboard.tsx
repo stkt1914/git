@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { Radio, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { useFollowedEvents } from "@/hooks/use-followed-events";
 import { useLanguage } from "@/i18n/language-provider";
@@ -95,8 +95,25 @@ export function NewsDashboard() {
   const heading = activeTab === "following" ? t("myFollowing") : t("todayHot");
   return (
     <div className="min-h-full" ref={dashboard}>
-      <div className="sticky top-0 z-40 bg-[#091932]/80 px-3.5 pt-[max(0.65rem,env(safe-area-inset-top))] pb-2 backdrop-blur-xl">
-        <div className="mx-auto w-full max-w-[376px]">
+      <div className="masthead">
+        <div className="brand">
+          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden>
+            <path
+              fill="currentColor"
+              d="M0 0H30L25 7H0ZM0 30L15 9H24L9 30ZM0 9H12L0 26ZM15 30L20 23H30V30Z"
+            />
+          </svg>
+          {language === "zh" ? "智览时政" : "Zhilan"}
+          <small>
+            ZHILAN
+            <br />
+            PRESS
+          </small>
+          <time>{dateLabel}</time>
+        </div>
+      </div>
+      <div className="navigation sticky top-0 z-40">
+        <div className="page-width">
           <TopBar
             activeTab={activeTab}
             categoryOpen={categoryOpen}
@@ -111,14 +128,14 @@ export function NewsDashboard() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[420px] px-3.5 pb-10">
+      <main className="page-width pb-10">
         <div>
           <section aria-labelledby="feed-heading">
-            <div className="briefing relative isolate flex min-h-28 flex-col justify-center gap-2 px-1 py-4">
+            <div className="briefing">
               <div className="flex flex-wrap items-center gap-2">
                 <h1
                   id="feed-heading"
-                  className="text-[26px] leading-tight font-bold"
+                  className="font-bold"
                   data-testid="feed-heading"
                 >
                   {heading}
@@ -127,7 +144,7 @@ export function NewsDashboard() {
                   <button
                     type="button"
                     onClick={() => handleCategorySelect("全部")}
-                    className="flex items-center gap-1 rounded-full bg-sky-950 px-3 py-2 text-xs text-sky-200"
+                    className="flex items-center gap-1 text-xs text-red-800"
                     aria-label={t("allTypes")}
                   >
                     {getCategoryLabel(selectedCategory, language)}
@@ -135,10 +152,7 @@ export function NewsDashboard() {
                   </button>
                 )}
               </div>
-              <div
-                data-testid="data-mode-label"
-                className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300"
-              >
+              <div data-testid="data-mode-label" className="issue-info">
                 <span className="sr-only">
                   {feed.mode === "demo"
                     ? t("demoSampleDay")
@@ -146,11 +160,8 @@ export function NewsDashboard() {
                       ? t("collectionSnapshot")
                       : t("latestUpdate")}
                 </span>
-                <span>{dateLabel}</span>
-                <span aria-hidden>·</span>
                 <span>{t("eventsCount", { count: visibleEvents.length })}</span>
-                <span className="flex items-center gap-1.5 text-sky-200">
-                  <Radio className="size-3.5" />
+                <span>
                   {feed.mode === "demo"
                     ? t("demoDataNonRealtime")
                     : feed.mode === "snapshot"
